@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ภาษา C คืออะไร - Valorant Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="clanguage.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">V</div>
+                <div class="logo-text">VAL<span>GUIDE</span></div>
+            </a>
+            <div class="nav-right">
+                <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i> หน้าแรก</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="page-hero">
+            <span class="card-tag">สำหรับสมาชิก</span>
+            <h1><i class="fa-solid fa-code"></i> ภาษา C คืออะไร?</h1>
+            <p>ความรู้พื้นฐานเกี่ยวกับภาษาโปรแกรมมิ่ง C สำหรับสมาชิกเว็บไซต์ Valorant Guide</p>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="section-title"><i class="fa-solid fa-circle-info"></i> ประวัติและความเป็นมา</div>
+            <div class="info-box-text">
+                ภาษา C ถูกพัฒนาขึ้นโดย Dennis Ritchie ที่ห้องปฏิบัติการ Bell Labs ในช่วงปี ค.ศ. 1972 เพื่อใช้พัฒนาระบบปฏิบัติการ Unix
+                เป็นภาษาระดับกลาง (Middle-level Language) ที่ผสมผสานความสามารถของภาษาระดับสูงเข้ากับการควบคุมฮาร์ดแวร์แบบภาษาระดับต่ำ
+                จึงเป็นรากฐานสำคัญให้กับภาษาโปรแกรมมิ่งยุคใหม่มากมาย เช่น C++, C#, Java และ Python
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-star"></i> จุดเด่นของภาษา C</div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <h3>ประมวลผลเร็ว</h3>
+                    <p>คอมไพล์เป็นภาษาเครื่องโดยตรง ทำงานได้รวดเร็วและมีประสิทธิภาพสูง</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h3>ควบคุมฮาร์ดแวร์ได้ละเอียด</h3>
+                    <p>จัดการหน่วยความจำผ่านตัวชี้ (Pointer) ได้โดยตรง เหมาะกับงานระบบ</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <h3>พกพาข้ามแพลตฟอร์ม</h3>
+                    <p>โค้ดที่เขียนสามารถคอมไพล์ใช้งานได้บนหลายระบบปฏิบัติการ</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h3>เป็นรากฐานของภาษาอื่น</h3>
+                    <p>โครงสร้างไวยากรณ์ของ C ถูกนำไปใช้ต่อในภาษาอื่นอีกมากมาย</p>
+                </div>
+            </div>
+
+            <div class="section-title"><i class="fa-solid fa-file-code"></i> ตัวอย่างโค้ดเบื้องต้น</div>
+            <pre class="code-block"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello, Valorant!\n");
+    return 0;
+}</code></pre>
+            <p class="code-note">โปรแกรมข้างต้นจะพิมพ์ข้อความ "Hello, Valorant!" ออกทางหน้าจอ โดย <strong>#include</strong> ใช้เรียกไลบรารีมาตรฐาน
+            และฟังก์ชัน <strong>main()</strong> คือจุดเริ่มต้นการทำงานของทุกโปรแกรมภาษา C</p>
+
+            <div class="section-title"><i class="fa-solid fa-list-check"></i> ชนิดข้อมูลพื้นฐาน (Data Types)</div>
+            <div class="damage-table-container">
+                <table class="damage-table">
+                    <thead>
+                        <tr><th>ชนิดข้อมูล</th><th>ความหมาย</th><th>ตัวอย่างการประกาศ</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>int</strong></td><td>จำนวนเต็ม</td><td>int hp = 150;</td></tr>
+                        <tr><td><strong>float</strong></td><td>ทศนิยม (ความละเอียดปกติ)</td><td>float damage = 39.5;</td></tr>
+                        <tr><td><strong>char</strong></td><td>ตัวอักษรหนึ่งตัว</td><td>char rank = 'S';</td></tr>
+                        <tr><td><strong>double</strong></td><td>ทศนิยม (ความละเอียดสูง)</td><td>double winRate = 63.25;</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Valorant Guide — เนื้อหาสมาชิก: ภาษา C</p>
+    </footer>
+</body>
+</html>

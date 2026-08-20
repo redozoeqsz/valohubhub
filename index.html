@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Guide - ตัวละคร พร้อมเนื้อเรื่อง อาวุธ และแผนที่</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --val-red: #ff4655;
+            --val-dark: #0f1923;
+            --val-card-bg: #1f2326;
+            --val-border: #36393e;
+            --val-text: #ece8e1;
+            --val-muted: #8b929a;
+            --val-accent: #00f0ff;
+            --val-gold: #ffb800;
+            --val-green: #00e676;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--val-dark);
+            color: var(--val-text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: #0b1118;
+            border-bottom: 2px solid var(--val-red);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            background-color: var(--val-red);
+            color: var(--val-dark);
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            clip-path: polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%);
+        }
+
+        .logo-text {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            color: var(--val-text);
+            line-height: 1;
+        }
+
+        .logo-text span { color: var(--val-red); }
+
+        .category-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem;
+            border-radius: 8px;
+            border: 1px solid var(--val-border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--val-text);
+            padding: 0.6rem 1.4rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover { color: var(--val-red); }
+        .tab-btn.active { background-color: var(--val-red); color: var(--val-dark); font-weight: 700; }
+
+        /* AUTH NAV */
+        .auth-nav { display: flex; align-items: center; gap: 0.9rem; }
+        .auth-nav-link {
+            color: var(--val-text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex; align-items: center; gap: 0.4rem;
+            transition: 0.2s;
+        }
+        .auth-nav-link:hover { color: var(--val-accent); }
+        .auth-nav-user {
+            color: var(--val-gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex; align-items: center; gap: 0.4rem;
+        }
+        .auth-nav-btn {
+            display: flex; align-items: center; gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .auth-nav-btn.outline { border: 1px solid var(--val-border); color: var(--val-text); }
+        .auth-nav-btn.outline:hover { border-color: var(--val-red); color: var(--val-red); }
+        .auth-nav-btn.filled { background-color: var(--val-red); color: #fff; }
+        .auth-nav-btn.filled:hover { background-color: #e13a48; }
+
+        .main-content {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .page-view { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .page-view.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-header {
+            border-left: 5px solid var(--val-red);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-header h2 { font-size: 2rem; text-transform: uppercase; color: #fff; }
+        .category-header p { color: var(--val-muted); font-size: 0.95rem; }
+
+        .sub-filter-bar { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .sub-btn {
+            background-color: var(--val-card-bg);
+            border: 1px solid var(--val-border);
+            color: var(--val-text);
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .sub-btn.active, .sub-btn:hover { border-color: var(--val-accent); color: var(--val-accent); }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .item-card {
+            background-color: var(--val-card-bg);
+            border: 1px solid var(--val-border);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--val-red);
+            box-shadow: 0 10px 20px rgba(255, 70, 85, 0.2);
+        }
+
+        /* ปรับแต่งกล่องรูปให้จัดกึ่งกลาง */
+        .card-img-box {
+            width: 100%;
+            height: 260px;
+            background-color: #14181b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.3s ease;
+        }
+
+        /* ปรับแต่งการจัดวางรูปปืนให้อยู่ตรงกลางการ์ด */
+        .card-img.weapon-img {
+            width: auto;
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            object-position: center;
+            margin: auto;
+        }
+
+        .card-img.map-img { object-fit: contain; }
+        .item-card:hover .card-img { transform: scale(1.05); }
+        .card-img.transparent-bg { object-fit: contain; }
+
+        .card-body {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            background-color: rgba(255, 70, 85, 0.15);
+            color: var(--val-red);
+            border: 1px solid var(--val-red);
+            padding: 0.15rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .card-title { font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
+        .card-desc { color: var(--val-muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; flex-grow: 1; }
+
+        .card-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--val-text);
+            border: 1px solid var(--val-border);
+            padding: 0.5rem;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .item-card:hover .card-btn { background-color: var(--val-red); color: var(--val-dark); border-color: var(--val-red); }
+
+        /* LORE PAGE STYLES */
+        .story-hero {
+            background-color: var(--val-card-bg);
+            border: 1px solid var(--val-border);
+            border-left: 5px solid var(--val-gold);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .story-hero h1 { font-size: 2.2rem; color: #fff; margin-bottom: 0.5rem; }
+        .story-hero p { color: #ccc; line-height: 1.7; font-size: 1rem; }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .story-card {
+            background-color: rgba(15, 25, 35, 0.7);
+            border: 1px solid var(--val-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: 0.3s;
+        }
+
+        .story-card:hover { border-color: var(--val-accent); }
+        .story-card h3 { color: var(--val-accent); font-size: 1.3rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+        .story-card p { color: #bbb; font-size: 0.95rem; line-height: 1.6; }
+
+        /* DETAIL PAGE STYLES */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--val-card-bg);
+            color: var(--val-text);
+            border: 1px solid var(--val-border);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover { border-color: var(--val-red); color: var(--val-red); }
+
+        .detail-wrapper {
+            background-color: var(--val-card-bg);
+            border: 1px solid var(--val-border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .detail-header {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ปรับแต่งกล่องรูปในหน้า Detail ให้จัดกึ่งกลาง */
+        .detail-img-box {
+            width: 100%;
+            height: 340px;
+            background-color: #14181b;
+            border-radius: 8px;
+            border: 1px solid var(--val-border);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .detail-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+        
+        /* ปรับแต่งรูปปืนในหน้า Detail ให้จัดกึ่งกลาง */
+        .detail-img.weapon-img {
+            width: auto;
+            max-width: 95%;
+            max-height: 85%;
+            object-fit: contain;
+            object-position: center;
+            margin: auto;
+        }
+
+        .detail-img.map-img { object-fit: contain; }
+        .detail-img.transparent-bg { object-fit: contain; }
+
+        .detail-info h1 { font-size: 2.5rem; color: #fff; margin-bottom: 0.5rem; }
+        .detail-info p { color: var(--val-text); line-height: 1.6; margin-bottom: 1.5rem; }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-box {
+            background-color: rgba(15, 25, 35, 0.7);
+            border: 1px solid var(--val-border);
+            padding: 0.75rem;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .info-box .lbl { font-size: 0.75rem; color: var(--val-muted); }
+        .info-box .val { font-size: 1.05rem; font-weight: 700; color: var(--val-gold); }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: #fff;
+            margin: 2rem 0 1rem 0;
+            border-bottom: 1px solid var(--val-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .lore-box {
+            background-color: rgba(15, 25, 35, 0.6);
+            border-left: 4px solid var(--val-accent);
+            padding: 1.25rem;
+            border-radius: 4px;
+            line-height: 1.7;
+            color: #dcdcdc;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* MAP SPECIAL LAYOUT STYLES */
+        .map-images-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .map-img-card {
+            background-color: rgba(15, 25, 35, 0.7);
+            border: 1px solid var(--val-border);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .map-img-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            border-radius: 6px;
+            background-color: #0d1117;
+        }
+
+        .map-img-card p {
+            margin-top: 0.75rem;
+            font-weight: 600;
+            color: var(--val-accent);
+            font-size: 0.95rem;
+        }
+
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pros-box, .cons-box {
+            background-color: rgba(15, 25, 35, 0.6);
+            border-radius: 8px;
+            padding: 1.25rem;
+            border: 1px solid var(--val-border);
+        }
+
+        .pros-box { border-top: 4px solid var(--val-green); }
+        .cons-box { border-top: 4px solid var(--val-red); }
+
+        .pros-box h3 { color: var(--val-green); font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .cons-box h3 { color: var(--val-red); font-size: 1.2rem; margin-bottom: 0.75rem; }
+
+        .pros-box ul, .cons-box ul { list-style: none; }
+        .pros-box li, .cons-box li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #dcdcdc;
+            line-height: 1.5;
+        }
+
+        .pros-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--val-green);
+            font-weight: bold;
+        }
+
+        .cons-box li::before {
+            content: "✕";
+            position: absolute;
+            left: 0;
+            color: var(--val-red);
+            font-weight: bold;
+        }
+
+        .tactics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .tactic-card {
+            background-color: rgba(15, 25, 35, 0.5);
+            border: 1px solid var(--val-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+        }
+
+        .tactic-card.atk { border-left: 4px solid var(--val-gold); }
+        .tactic-card.def { border-left: 4px solid var(--val-accent); }
+
+        .tactic-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .tactic-card.atk h3 { color: var(--val-gold); }
+        .tactic-card.def h3 { color: var(--val-accent); }
+
+        .tactic-card p { font-size: 0.9rem; color: #ccc; line-height: 1.6; margin-bottom: 0.75rem; }
+
+        /* DAMAGE TABLE STYLES */
+        .damage-table-container { overflow-x: auto; margin-bottom: 1.5rem; }
+        .damage-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(15, 25, 35, 0.6);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--val-border);
+        }
+
+        .damage-table th, .damage-table td {
+            padding: 0.8rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--val-border);
+        }
+
+        .damage-table th { background-color: rgba(255, 70, 85, 0.2); color: #fff; font-weight: 600; }
+        .damage-table td.head-dmg { color: #ff4655; font-weight: 700; }
+        .damage-table td.body-dmg { color: var(--val-gold); font-weight: 700; }
+        .damage-table td.leg-dmg { color: var(--val-muted); font-weight: 700; }
+
+        .ability-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .ability-item {
+            background-color: rgba(15, 25, 35, 0.5);
+            border: 1px solid var(--val-border);
+            padding: 1.2rem;
+            border-radius: 6px;
+        }
+
+        .ability-item strong { display: block; font-size: 1.05rem; color: var(--val-accent); margin-bottom: 0.4rem; }
+        .ability-item p { font-size: 0.9rem; color: #ccc; line-height: 1.4; }
+
+        @media (max-width: 768px) {
+            .detail-header { grid-template-columns: 1fr; }
+            .detail-img-box { height: 250px; }
+            .nav-container { flex-direction: column; }
+            .map-images-grid, .pros-cons-grid, .tactics-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="switchCategory('agents')">
+                <div class="logo-icon">V</div>
+                <div class="logo-text">VALORANT <span>HUB</span></div>
+            </div>
+
+            <div class="category-tabs">
+                <button class="tab-btn active" id="tab-agents" onclick="switchCategory('agents')">
+                    <i class="fa-solid fa-user-ninja"></i> ตัวละคร (Agents)
+                </button>
+                <button class="tab-btn" id="tab-story" onclick="switchCategory('story')">
+                    <i class="fa-solid fa-book-journal-whills"></i> เนื้อเรื่อง (Lore & Story)
+                </button>
+                <button class="tab-btn" id="tab-weapons" onclick="switchCategory('weapons')">
+                    <i class="fa-solid fa-gun"></i> อาวุธ (Weapons)
+                </button>
+                <button class="tab-btn" id="tab-maps" onclick="switchCategory('maps')">
+                    <i class="fa-solid fa-map-location-dot"></i> แผนที่ (Maps)
+                </button>
+            </div>
+
+            <div class="auth-nav">
+                <a href="clanguage.html" class="auth-nav-link" title="บทความพิเศษ">
+                    <i class="fa-solid fa-code"></i> ภาษา C
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+
+        <!-- 1. หมวดหมู่ตัวละคร (AGENTS) -->
+        <div id="view-agents" class="page-view active">
+            <div class="category-header">
+                <h2>ตัวละคร (Agents)</h2>
+                <p>จำแนกตามตำแหน่ง ประวัติเนื้อเรื่อง และจุดเด่นความสามารถเฉพาะตัว</p>
+            </div>
+            <div class="sub-filter-bar">
+                <button class="sub-btn active" onclick="filterSub('agents', 'all', this)">ทั้งหมด</button>
+                <button class="sub-btn" onclick="filterSub('agents', 'Duelist', this)">Duelist (สายบุก/สังหาร)</button>
+                <button class="sub-btn" onclick="filterSub('agents', 'Initiator', this)">Initiator (สายเปิด/สแกน)</button>
+                <button class="sub-btn" onclick="filterSub('agents', 'Controller', this)">Controller (สายคุมควัน)</button>
+                <button class="sub-btn" onclick="filterSub('agents', 'Sentinel', this)">Sentinel (สายตั้งรับ/ป้องกัน)</button>
+            </div>
+            <div class="grid-container" id="grid-agents"></div>
+        </div>
+
+        <!-- 2. หมวดหมู่เนื้อเรื่องโดยเฉพาะ (LORE & STORY) -->
+        <div id="view-story" class="page-view">
+            <div class="category-header">
+                <h2>ศูนย์รวมเนื้อเรื่องจักรวาล VALORANT (Lore & Lore Center)</h2>
+                <p>ทำความเข้าใจปูมหลังเหตุการณ์โลก Radiant และชีวประวัติเชิงลึกของแต่ละตัวละคร</p>
+            </div>
+
+            <div class="story-hero">
+                <h1><i class="fa-solid fa-globe"></i> เรื่องราวภาพรวม (The First Light & World Universe)</h1>
+                <p>ในอนาคตอันใกล้ ได้เกิดเหตุการณ์ประหลาดลึกลับที่เรียกว่า <strong>"First Light"</strong> ขึ้นทั่วโลก เปลี่ยนแปลงสภาพแวดล้อม เทคโนโลยี และให้กำเนิดพลังงานชนิดใหม่ที่ชื่อว่า <strong>Radianite</strong> รวมถึงสร้างมนุษย์กลายพันธุ์ผู้มีพลังเหนือธรรมชาติที่เรียกว่า <strong>Radiants</strong> จึงเกิดการจัดตั้งองค์กรลับระดับโลกในชื่อ <strong>VALORANT Protocol</strong> เพื่อรวบรวมเหล่าเจ้าหน้าที่ Agent จากทั่วทุกมุมโลกมาปกป้องมนุษยชาติ</p>
+            </div>
+
+            <div class="story-grid">
+                <div class="story-card">
+                    <h3><i class="fa-solid fa-bolt"></i> First Light</h3>
+                    <p>เหตุการณ์ปริศนาที่ปลดปล่อยพลังงานประหลาดเปลี่ยนโลกไปตลอดกาล เป็นจุดเริ่มต้นของเทคโนโลยี Radianite และพลัง Radiants</p>
+                </div>
+                <div class="story-card">
+                    <h3><i class="fa-solid fa-shield-halved"></i> VALORANT Protocol</h3>
+                    <p>องค์กรลับที่ก่อตั้งโดย Brimstone และ Viper เพื่อรับมือกับภัยพิบัติ เทคโนโลยี Radianite มหาศาล และการรุกรานจากมิติคู่ขนาน</p>
+                </div>
+                <div class="story-card">
+                    <h3><i class="fa-solid fa-dna"></i> Radiants VS Technology</h3>
+                    <p>ความขัดแย้งระหว่างมนุษย์ที่ใช้เทคโนโลยีขั้นสูงกับเหล่าผู้ตื่นรู้พลัง Radiants นำไปสู่การจัดตั้งทีมปฏิบัติการพิเศษ</p>
+                </div>
+            </div>
+
+            <div class="category-header">
+                <h2>เจาะลึกเนื้อเรื่องประจำตัวละคร (Agent Lore Stories)</h2>
+                <p>เลือกตัวละครเพื่ออ่านประวัติและเนื้อเรื่องความเป็นมาเฉพาะตัว</p>
+            </div>
+            <div class="grid-container" id="grid-story"></div>
+        </div>
+
+        <!-- 3. หมวดหมู่อาวุธ (WEAPONS) -->
+        <div id="view-weapons" class="page-view">
+            <div class="category-header">
+                <h2>อาวุธ (Weapons)</h2>
+                <p>จำแนกตามประเภทปืน ระยะการยิง ตารางความเสียหาย และสเปกกระสุน</p>
+            </div>
+            <div class="sub-filter-bar">
+                <button class="sub-btn active" onclick="filterSub('weapons', 'all', this)">ทั้งหมด</button>
+                <button class="sub-btn" onclick="filterSub('weapons', 'Sidearm', this)">Sidearm (ปืนพก)</button>
+                <button class="sub-btn" onclick="filterSub('weapons', 'Rifle', this)">Rifle (ปืนกลหลัก)</button>
+                <button class="sub-btn" onclick="filterSub('weapons', 'Sniper', this)">Sniper (ปืนซุ่มยิง)</button>
+                <button class="sub-btn" onclick="filterSub('weapons', 'Machine Gun', this)">Machine Gun (ปืนกลหนัก/เบา)</button>
+            </div>
+            <div class="grid-container" id="grid-weapons"></div>
+        </div>
+
+        <!-- 4. หมวดหมู่แผนที่ (MAPS) -->
+        <div id="view-maps" class="page-view">
+            <div class="category-header">
+                <h2>แผนที่ (Maps)</h2>
+                <p>จำแนกตามโครงสร้าง ยุทธศาสตร์ และกลไกพิเศษประจำแผนที่</p>
+            </div>
+            <div class="grid-container" id="grid-maps"></div>
+        </div>
+
+        <!-- DETAIL VIEW -->
+        <div id="view-detail" class="page-view">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ
+            </button>
+            <div class="detail-wrapper" id="detailContent"></div>
+        </div>
+
+    </div>
+
+    <script>
+        const db = {
+            agents: [
+                // --- 1. DUELIST ---
+                {
+                    id: 'jett',
+                    name: 'Jett',
+                    subTag: 'Duelist',
+                    image: 'images.jpg',
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'ความคล่องตัวสูงที่สุดในเกม สามารถพุ่งหลบและกระโดดสูงได้ดี',
+                    overview: 'Jett เป็นเอเจนต์ที่มีความคล่องตัวไร้ขีดจำกัด สามารถเข้าถึงพื้นที่สูงได้อย่างรวดเร็ว และพุ่งตัวหลบการโจมตีได้อย่างเด็ดขาด',
+                    story: 'Jett (Sunwoo Han) หญิงสาวชาวเกาหลีใต้ผู้มีพลัง Radiant ในการควบคุมสายลม เธอเคยทำงานเป็นเชฟในร้านอาหารที่โซล จนกระทั่งเหตุการณ์ความผิดปกติของพลังลมทำให้ร้านอาหartoถูกทำลาย เธอถูกหล่อหลอมให้กลายเป็นมือสังหารสายลมที่มีความคล่องตัวสูง และเข้ามาเป็นหนึ่งในสมาชิกสำคัญของ VALORANT Protocol',
+                    info: [ {l: 'ตำแหน่ง', v: 'Duelist'}, {l: 'ประเทศ', v: 'เกาหลีใต้'}, {l: 'สไตล์', v: 'Entry / Mobility'} ],
+                    pros: [
+                        'ความคล่องตัวสูงมาก สามารถแก้ทางสถานการณ์เสียเปรียบและหนีออกจากการปะทะได้ดี',
+                        'สามารถขึ้นไปยึดพื้นที่มุมสูง (High Ground) ที่ศัตรูคาดไม่ถึงได้อย่างง่ายดาย',
+                        'ท่าไม้ตาย (Blade Storm) มีความแม่นยำ 100% แม้เคลื่อนที่หรือร่อนอยู่กลางอากาศ'
+                    ],
+                    cons: [
+                        'ต้องใช้ทักษะการควบคุมและการวางเป้าปืนที่แม่นยำสูง',
+                        'สกิลหมอกควัน (Cloudburst) มีระยะเวลาสั้น ไม่เหมาะกับการใช้บดบังวิสัยทัศน์ระยะยาว',
+                        'หากกดใช้ Dash (Tailwind) พลาด จะเสียจังหวะเข้าทำและตกเป็นเป้าได้ง่าย'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> รับหน้าที่เป็น Entry Killer โดยการปา Cloudburst นำเข้าไปในไซต์ แล้วกด Tailwind พุ่งเข้าไปในควันทันทีเพื่อเปิดพื้นที่ และดึงความสนใจให้เพื่อนร่วมทีมเดินตามเข้ามาเก็บ Trade',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ถือปืน Operator ยืนดักยิงในระยะไกล เมื่อกดสอยศัตรูได้ 1 นัดให้กด Tailwind พุ่งถอยเข้าที่ซ่อนทันที ทำให้ฝั่งบุกไม่สามารถยิงสวน Trade คืนได้',
+                    abilities: [
+                        {k: 'Drift (Passive)', d: 'กดปุ่ม Spacebar ค้างไว้กลางอากาศเพื่อร่อนลงสู่พื้นอย่างช้าๆ โดยไม่รับความเสียหายจากการตกที่สูง'},
+                        {k: 'Cloudburst (C)', d: 'ปาหมอกควันบังสายตาระยะสั้น สามารถกดค้างเพื่อดัดทิศทางควันให้เลี้ยวได้ตามต้องการ'},
+                        {k: 'Updraft (Q)', d: 'กระโดดลอยตัวขึ้นสู่สูงทันที เพื่อชิงความได้เปรียบทางมุมมองหรือขึ้นที่สูง'},
+                        {k: 'Tailwind (E)', d: 'พุ่งตัวไปตามทิศทางที่กำลังเคลื่อนที่อย่างรวดเร็ว (ต้องกดเตรียมพุ่งก่อนกดใช้)'},
+                        {k: 'Blade Storm (X)', d: 'เรียกมีดบินความแม่นยำ 100% แม้เคลื่อนที่หรืออยู่กลางอากาศ หากยิงสังหารได้จะได้รับมีดคืนทั้งหมด'}
+                    ]
+                },
+                {
+                    id: 'reyna',
+                    name: 'Reyna',
+                    subTag: 'Duelist',
+                    image: 'images (1).jpg',
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'ราชาการดวล 1v1 เมื่อยิงสังหารจะฟื้นฟูเลือดจนเต็มหรือหายตัวได้',
+                    overview: 'Reyna พึ่งพาฝีมือการยิงเป้าของผู้เล่นอย่างมาก หากยิงสังหารศัตรูได้จะสามารถดึงดวงวิญญาณมาใช้ประโยชน์ได้อย่างมหาศาล',
+                    story: 'Reyna (Zyanya Mondragón) เติบโตขึ้นในประเทศเม็กซิโกและเกลียดชังเทคโนโลยีของมนุษย์ เธอเป็น Radiant ที่เชื่อมั่นในพลังธรรมชาติ และต้องสูบกลืนวิญญาณของศัตรูเพื่อรักษาชีวิตของตนเองและน้องสาว เธอต่อสู้เพื่อปกป้อง Radiants คนอื่นๆ จากการถูกกดขี่โดยมนุษย์เทคโนโลยี',
+                    info: [ {l: 'ตำแหน่ง', v: 'Duelist'}, {l: 'ประเทศ', v: 'เม็กซิโก'}, {l: 'สไตล์', v: 'Aggressive / Clutch'} ],
+                    pros: [
+                        'ความสามารถในการเอาชีวิตรอดสูงมาก ฟื้นฟูเลือดเต็มได้หลังสังหารศัตรู',
+                        'การดวลตัวต่อตัว (1v1) ทรงพลังที่สุด สามารถดึงจังหวะ Clutch เกมได้ดี',
+                        'สกิล Leer (แฟลชตา) ไม่ทำให้เพื่อนร่วมทีมติดสถานะตาบอด'
+                    ],
+                    cons: [
+                        'พึ่งพาฝีมือการยิงเป้า (Aim) เป็นหลัก หากยิงไม่ตายจะไม่มีวิญญาณให้ใช้สกิล',
+                        'ไม่มีสกิลช่วยสนับสนุนทีมในเชิงยุทธศาสตร์ ยูทิลิตี้เน้นใช้กับตัวเองเท่านั้น',
+                        'ดวงตา Leer สามารถถูกศัตรูยิงทำลายได้อย่างรวดเร็ว'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> ปาดวงตา Leer สูงเหนือมุมสายตาเพื่อตัดวิสัยทัศน์ศัตรู แล้วเดินนำเข้าไซต์เพื่อจั่วดวลปืน เมื่อเก็บคิลแรกได้ให้กด Devour เพื่อดูดเลือด หรือ Dismiss เพื่อรีเซ็ตตำแหน่ง',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ยืนดักปะทะในจุดที่สามารถถอยได้ง่าย หากยิงสังหารได้ ให้กด Dismiss เพื่อกลายเป็นร่างไร้ตัวตนเดินถอยกลับมายังพื้นที่ปลอดภัยอย่างไร้รอยขีดข่วน',
+                    abilities: [
+                        {k: 'Soul Harvest (Passive)', d: 'ศัตรูที่ถูก Reyna สังหารหรือสร้างความเสียหายภายใน 3 วินาที จะดรอปดวงวิญญาณเป็นเวลา 3 วินาที'},
+                        {k: 'Leer (C)', d: 'ปาดวงตาส่งผลให้ศัตรูทุกคนที่มองเห็นติดสถานะตาบอดระยะไกล (ศัตรูสามารถยิงทำลายดวงตาได้)'},
+                        {k: 'Devour (Q)', d: 'ดูดดวงวิญญาณเพื่อฟื้นฟูพลังชีวิตอย่างรวดเร็วชั่วขณะ หากเลือดเต็มแล้วส่วนเกินจะกลายเป็นเกราะชั่วคราว'},
+                        {k: 'Dismiss (E)', d: 'ใช้ดวงวิญญาณเพื่อกลายเป็นร่างไร้ตัวตน เคลื่อนที่เร็วขึ้น และไม่รับความเสียหายชั่วขณะ'},
+                        {k: 'Empress (X)', d: 'เข้าสู่สถานะบ้าคลั่ง เพิ่มความเร็วการยิง สลับปืน และรีโหลดอย่างมาก สังหารศัตรูแล้วรีเซ็ตระยะเวลาอัลติทันที'}
+                    ]
+                },
+                {
+                    id: 'yoru',
+                    name: 'Yoru',
+                    subTag: 'Duelist',
+                    image: 'Yoru_Artwork.png',
+                    isTransparent: true,
+                    isWeapon: false,
+                    desc: 'จอมข้ามมิติ ปลอมตัว เทเลพอร์ต และสร้างร่างแยกปั่นหัวศัตรู',
+                    overview: 'Yoru เป็น Duelist สายวางแผนเชิงลึกที่เน้นการสร้างความสับสน หลอกลวงทิศทางของศัตรู และเปิดจังหวะเข้าโจมตีจากมิติมืดที่คาดไม่ถึง',
+                    story: 'Yoru (Ryo Kiritani) ชายหนุ่มชาวญี่ปุ่นผู้รักอิสระและมีความลับเฉพาะตัว เขาเป็น Radiant ที่สามารถเปิดรอยแยกข้ามมิติต่างๆ ได้ เขาเดินทางตามหาประวัติศาสตร์บรรพบุรุษซามูไร และใช้พลังมิติข้ามผ่านสนามรบเพื่อโจมตีศัตรูจากจุดอับสายตา',
+                    info: [ {l: 'ตำแหน่ง', v: 'Duelist'}, {l: 'ประเทศ', v: 'ญี่ปุ่น'}, {l: 'สไตล์', v: 'Trickster / Infiltration'} ],
+                    abilities: [
+                        {k: 'Fakeout (C)', d: 'ปล่อยร่างแยกจำลองเคลื่อนที่ออกไปด้านหน้า หากศัตรูยิงทำลายร่างแยกจะระเบิดแสงแฟลชทำให้ศัตรูตาบอด'},
+                        {k: 'Blindside (Q)', d: 'ขว้างลูกแก้วมิติที่จะเด้งกับสิ่งกีดขวางก่อนระเบิดแสงแฟลช ทำให้ศัตรูที่มองเห็นติดสถานะตาบอด'},
+                        {k: 'Gatecrash (E)', d: 'ส่งวาร์ปเกตพุ่งออกไปด้านหน้า กดใช้อีกครั้งเพื่อเทเลพอร์ตไปยังจุดของวาร์ปเกต หรือกดปุ่มสั่งเทเลพอร์ตหลอกได้'},
+                        {k: 'Dimensional Drift (X)', d: 'สวมหน้ากากข้ามมิติ กลายเป็นร่างล่องหนและอมตะ เดินสำรวจพื้นที่ได้อย่างอิสระ สามารถใช้สกิลอื่นขณะอยู่ในมิตินี้ได้'}
+                    ],
+                    pros: [
+                        'ความสามารถในการปั่นหัวและสร้างความสับสนให้ศัตรูสูงที่สุด',
+                        'สามารถข้ามฝั่งแผนที่ได้ทันทีด้วย Gatecrash ทำให้หมุนเวียนเกมได้อย่างมีประสิทธิภาพ',
+                        'สกิล Dimensional Drift ช่วยเก็บข้อมูลศัตรูได้อย่างปลอดภัย 100%'
+                    ],
+                    cons: [
+                        'ต้องใช้จินตนาการและการวางแผนสูง หากซ้ำซากศัตรูจะจับทางได้ง่าย',
+                        'เสียงการใช้สกิลเทเลพอร์ตดังพอสมควร อาจถูกศัตรูดักยิงตอนปรากฏตัวได้',
+                        'สกิลใช้งานยากเมื่อเทียบกับ Duelist ตัวอื่น ต้องฝึกฝนคอมโบสกิลอย่างหนัก'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> ส่ง Gatecrash ทิ้งไว้ในไซต์หรือหลังแนวศัตรู แล้วปล่อย Fakeout (ร่างแยก) นำเข้า พร้อมปา Blindside เด้งกำแพงตาบอดศัตรู ก่อนกดวาร์ปเข้าไปตุ๋ยหลังศัตรูในไซต์',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ส่ง Gatecrash ทิ้งไว้ที่ไซต์อีกฝั่งเพื่อการ Rotate ที่รวดเร็ว ใช้ Fakeout ดักมุมแคบซอกประตูเพื่อให้ศัตรูยิงแตกแล้วติดแฟลช ก่อนออกมาเก็บคิล'
+                },
+
+                // --- 2. INITIATOR ---
+                {
+                    id: 'kayo',
+                    name: 'KAY/O',
+                    subTag: 'Initiator',
+                    image: 'images (4).jpg',
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'หุ่นยนต์สงครามผู้ปิดผนึกพลัง Radiants ปามีดสะกดสกิลศัตรู',
+                    overview: 'KAY/O คือจักรกลสังหารที่สร้างขึ้นมาเพื่อขัดขวาง Radiants โดยเฉพาะ ความสามารถหลักคือการยับยั้งไม่ให้ศัตรูใช้สกิล ทำให้การต่อสู้กลับมายิงกันด้วยฝีมือปืนบริสุทธิ์',
+                    story: 'KAY/O เป็นหุ่นยนต์สงครามพลังงาน Radienite ที่เดินทางข้ามมิติมาจากอนาคตคู่ขนาน ซึ่งในอนาคตนั้นเกิดสงครามทำลายล้างระหว่างมนุษย์และ Radiants อย่างรุนแรง หลังจากเพื่อนร่วมรบของเขาอย่าง Brimstone ในมิตินั้นเสียชีวิต KAY/O จึงเดินทางย้อนเวลากลับมาร่วมมือกับองค์กร VALORANT Protocol เพื่อหยุดยั้งหายนะก่อนที่จะเกิดขึ้น',
+                    info: [ {l: 'ตำแหน่ง', v: 'Initiator'}, {l: 'เผ่าพันธุ์', v: 'จักรกล (Alternate Timeline)'}, {l: 'สไตล์', v: 'Anti-Radiant / Neutralizer'} ],
+                    pros: [
+                        'สกิล ZERO/point ปิดการใช้งานสกิลศัตรูได้ และระบุจำนวนศัตรูในระยะได้อย่างแม่นยำ',
+                        'รูปแบบสกิลใกล้เคียงเกม FPS คลาสสิก (แฟลชและระเบิด) เข้าใจง่าย',
+                        'เมื่อเปิดใช้ NULL/cmd สามารถล้มแล้วให้เพื่อนช่วยชุบชีวิตกลับขึ้นมาสู้ต่อได้'
+                    ],
+                    cons: [
+                        'แฟลชโดนเพื่อนร่วมทีมได้ง่าย หากปาไม่ถูกจังหวะอาจทำให้ทีมเสียเปรียบ',
+                        'มีด ZERO/point สามารถถูกศัตรูยิงทำลายกลางอากาศก่อนปักได้',
+                        'หากเปิดอัลติแล้วเพื่อนไม่ช่วยดันตาม จะกลายเป็นเป้าล้มฟรี'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> ปามีด ZERO/point เข้าไปในไซต์เพื่อใบ้สกิลและเช็กตำแหน่งฝั่งกัน ปา FLASH/drive (คลิกขวาปาใต้) เปิดทางให้ Duelist ดันเข้าไซต์ และใช้ FRAG/ment โซนพื้นที่วางสไปก์',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ปามีดดักทางเข้าหลักตั้งแต่ต้นรอบเพื่อหยุดยั้งการพุ่งเข้าไซต์ของ Duelist ฝั่งบุก (เช่น Jett/Raze) และเปิด NULL/cmd ปิดสกิลศัตรูยกไซต์เมื่อโดนบุกหนัก',
+                    abilities: [
+                        {k: 'FRAG/ment (C)', d: 'ขว้างระเบิดพลังงานลงพื้น ชิ้นส่วนจะระเบิดเป็นจังหวะสร้างความเสียหายรุนแรงแก่ศัตรูที่ยืนอยู่ในระยะ'},
+                        {k: 'FLASH/drive (Q)', d: 'ปาแฟลชระเบิดแสงแวบเพื่อทำให้ศัตรูตาบอด (กดคลิกขวาเพื่อปาเบาปาใกล้แบบกดใช้อย่างรวดเร็ว)'},
+                        {k: 'ZERO/point (E)', d: 'ปามีดพลังงานไปปักสิ่งกีดขวาง ยับยั้ง (Suppress) ไม่ให้ศัตรูทุกคนในระยะปักใช้สกิลได้ชั่วขณะ'},
+                        {k: 'NULL/cmd (X)', d: 'ปล่อยคลื่นชีพจรปิดผนึกสกิลศัตรูรอบตัว เพิ่มความเร็วในการยิง/รีโหลด หากโดนยิงล้มเพื่อนสามารถมาช่วยชุบชีวิตขึ้นมาได้'}
+                    ]
+                },
+                {
+                    id: 'sova',
+                    name: 'Sova',
+                    subTag: 'Initiator',
+                    image: 'image (2).jpg',
+                    isTransparent: true,
+                    isWeapon: false,
+                    desc: 'จอมสแกนและหาข้อมูล ยิงธนูเปิดเผยตำแหน่งศัตรูหลังกำแพง',
+                    overview: 'Sova คือหัวใจของการเก็บข้อมูลให้ทีม ด้วยความสามารถในการเปิดเผยตำแหน่งศัตรูได้อย่างแม่นยำจากระยะไกลและปลอดภัย',
+                    story: 'Sova (Alexander "Sasha" Novikov) นายพรานล่าสัตว์จากทุนดราแห่งรัสเซีย ผู้สูญเสียดวงตาข้างขวาจากการต่อสู้และได้รับการทดแทนด้วยดวงตาจักรกลเทคโนโลยีสูง เขารับหน้าที่เป็นนักสืบและแกะรอยข้อมูลหลักของทีม ด้วยคันธนูและโดรนสแกนที่แม่นยำดุจจับวาง',
+                    info: [ {l: 'ตำแหน่ง', v: 'Initiator'}, {l: 'ประเทศ', v: 'รัสเซีย'}, {l: 'สไตล์', v: 'Recon & Support'} ],
+                    pros: [
+                        'เปิดเผยตำแหน่งศัตรูทะลุกำแพงได้ ให้ข้อมูลกับทีมดีที่สุดในเกม',
+                        'สามารถยิง Shock Dart และ Hunter\'s Fury เพื่อแก้สไปก์หรือสังหารศัตรูจากระยะไกลได้ปลอดภัย',
+                        'โดรนสแกนสามารถใช้เช็กมุมอับสายตาได้อย่างปลอดภัย 100%'
+                    ],
+                    cons: [
+                        'ยิง Recon Bolt ผิดพลาดหรือโดนทำลาย จะทำให้ทีมขาดข้อมูลทันที',
+                        'ต้องใช้เวลาศึกษา Lineup (องศาการยิง) ใน แต่ละแผนที่อย่างมาก',
+                        'ตกเป็นเป้าโจมตีได้ง่ายขณะกำลังบังคับ Owl Drone'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> ยิง Recon Bolt สแกนไซต์ก่อนเพื่อนดันเข้า บังคับ Owl Drone นำหน้าเพื่อแท็กเป้าหมายและเคลียร์มุมซุ่ม และใช้ Hunter\'s Fury ยิงสกัดศัตรูที่พยายามปลดสไปก์',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ยิง Recon Bolt สแกนต้นรอบตรง Main เพื่อดูจำนวนการบุกของศัตรู หากศัตรูกำลังวางสไปก์ ให้ใช้ Shock Dart หรือ Hunter\'s Fury ยิงทะลุกำแพงใส่จุดวางเพื่อทำดาเมจ',
+                    abilities: [
+                        {k: 'Owl Drone (C)', d: 'ปล่อยและบังคับโดรนบินสำรวจ สามารถยิงลูกดอกมาร์กตำแหน่งศัตรูเพื่อเปิดเผยตำแหน่งชั่วขณะ'},
+                        {k: 'Shock Dart (Q)', d: 'ยิงธนูระเบิดไฟฟ้า สร้างความเสียหายเป็นวงกว้างเมื่อกระทบสิ่งกีดขวาง'},
+                        {k: 'Recon Bolt (E)', d: 'ยิงธนูสแกน ส่งคลื่นเปิดเผยตำแหน่งศัตรูทุกคนที่อยู่ในระยะสายตาของลูกธนู'},
+                        {k: 'Hunter\'s Fury (X)', d: 'ยิงลำแสงพลังงานทะลุกำแพงได้ไกลทั่วแผนที่จำนวน 3 นัด สร้างความเสียหายรุนแรงและเปิดเผยตำแหน่งศัตรู'}
+                    ]
+                },
+
+                // --- 3. CONTROLLER ---
+                {
+                    id: 'brimstone',
+                    name: 'Brimstone',
+                    subTag: 'Controller',
+                    image: 'Brimstone_Artwork.png',
+                    isTransparent: true,
+                    isWeapon: false,
+                    desc: 'ผู้นำทางการทหาร วางควันพร้อมกัน 3 ลูก เรียกไฟร์บอมบ์และลำแสงเลเซอร์ดาวเทียม',
+                    overview: 'Brimstone เป็นผู้นำบัญชาการที่มีควันบอร์ดแบบ tactical map สั่งควันลงพร้อมกันได้หลายลูกในระยะกว้าง พร้อมสกิลสนับสนุนความเร็วยิงของเพื่อนร่วมทีม',
+                    story: 'Brimstone (Liam Byrne) อดีตเจ้าหน้าที่ดับเพลิงและทหารผ่านศึกกองทัพบกสหรัฐฯ เขาคือก่อตั้งและผู้นำสูงสุดประจำองค์กร VALORANT Protocol ใช้ประสบการณ์การรบและการยิงสนับสนุนทางอากาศทางเทคโนโลยีเพื่อนำชัยชนะมาสู่ทีม',
+                    info: [ {l: 'ตำแหน่ง', v: 'Controller'}, {l: 'ประเทศ', v: 'สหรัฐอเมริกา'}, {l: 'สไตล์', v: 'Commander / Orbital Support'} ],
+                    pros: [
+                        'วางหมอกควัน Sky Smoke พร้อมกันได้ถึง 3 ลูกอย่างรวดเร็วและแม่นยำ',
+                        'หมอกควันมีความหนาแน่นและระยะเวลานานที่สุดในบรรดา Controller',
+                        'สกิล Incendiary และ Orbital Strike ทรงพลังมากในการถ่วงเวลาแก้สไปก์ (Post-Plant)'
+                    ],
+                    cons: [
+                        'ระยะการวางควันบนแท็บเล็ตมีขอบเขตจำกัด ต้องอยู่ใกล้พื้นที่พอสมควร',
+                        'เมื่อใช้ควันครบ 3 ลูกแล้วจะไม่สามารถรีชาร์จคืนได้ในรอบนั้น',
+                        'ไร้สกิลความคล่องตัว ต้องอาศัยการยิงปืนบริสุทธิ์ในการเอาชีวิตรอด'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> เปิดแท็บเล็ตลง Sky Smoke ปิดมุมสไนเปอร์สำคัญ 3 จุดพร้อมกัน โยน Stim Beacon เพิ่มความเร็วให้ทีมวิ่งยัดเข้าไซต์ และยิง Incendiary ถ่วงเวลาดักจุดแก้สไปก์',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ลง Sky Smoke ปิดทางเข้า Chokepoint ทันทีเมื่อได้ยินเสียงศัตรูวิ่งเข้ามา หากศัตรูกระจุกกันดันเข้ามา ให้ยิง Incendiary หรือเรียก Orbital Strike ถล่มทับเพื่อกวาดล้าง',
+                    abilities: [
+                        {k: 'Stim Beacon (C)', d: 'โยนบีคอนเพิ่มความเร็วในการเคลื่อนที่และการยิง (Rapid Fire) ให้กับตนเองและเพื่อนร่วมทีมในระยะ'},
+                        {k: 'Incendiary (Q)', d: 'ยิงปืนปาปืนระเบิดเพลิงสร้างวงไฟบนพื้น สร้างความเสียหายแก่นักรบที่เดินผ่านอย่างรุนแรง'},
+                        {k: 'Sky Smoke (E)', d: 'ใช้แผนที่ข้อมือเลือกตำแหน่งสั่งปล่อยหมอกควันที่อยู่ได้ยาวนานสูงสุด 3 ลูกพร้อมกัน'},
+                        {k: 'Orbital Strike (X)', d: 'เลือกตำแหน่งบนแผนที่สั่งยิงลำแสงเลเซอร์ดาวเทียมทำลายล้างสูง สร้างความเสียหายหนักแก่ศัตรูในวงกลมกว้าง'}
+                    ]
+                },
+                {
+                    id: 'harbor',
+                    name: 'Harbor',
+                    subTag: 'Controller',
+                    image: 'Harbor_Artwork.png',
+                    isTransparent: true,
+                    isWeapon: false,
+                    desc: 'ผู้ใช้วารี ควบคุมม่านน้ำและโดมน้ำป้องกันกระสุนปืน',
+                    overview: 'Harbor มีจุดเด่นคือม่านน้ำที่ดัดแนวโค้งบังสายตาได้กว้างไกล รวมถึงเกราะโดมน้ำที่ช่วยกันกระสุนปืนจากการยิงระยะไกลได้',
+                    story: 'Harbor (Varun Batra) อดีตเจ้าหน้าที่สายลับชาวอินเดียที่ครอบครองวัตถุโบราณกำไลวารีปริศนาที่ทำให้เขาสามารถควบคุมกระแสน้ำได้ เขาถูกตามล่าโดยองค์กรเดิม ก่อนจะเข้ามาเข้าร่วมกับ VALORANT Protocol เพื่อใช้วารีปกป้องพันธมิตร',
+                    info: [ {l: 'ตำแหน่ง', v: 'Controller'}, {l: 'ประเทศ', v: 'อินเดีย'}, {l: 'สไตล์', v: 'Water Shield / Flexible Smoke'} ],
+                    pros: [
+                        'High Tide สามารถดัดแนวโค้งคุมพื้นที่บังสายตาได้กว้างไกลมาก',
+                        'สกิล Cove (โดมน้ำ) สามารถป้องกันกระสุนปืน ช่วยให้วาง/กู้สไปก์ได้อย่างปลอดภัย',
+                        'ทุกสกิลทำความเสียหายสโลว์ศัตรูที่เดินผ่าน ชะลอจังหวะบุกได้ดี'
+                    ],
+                    cons: [
+                        'ม่านน้ำ High Tide ไม่สามารถปิดเปิดใหม่ได้เมื่อวางไปแล้ว',
+                        'เกราะของโดมน้ำ Cove สามารถถูกยิงพังได้หากโดนสเปรย์ปืนอัดหนักๆ',
+                        'ไม่มีสกิลสร้างความเสียหาย (Damage) โดยตรงแก่ศัตรู'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> ยิง High Tide ดัดแนวโค้งตัดสายตาฝั่งกันหลายมุมพร้อมกัน โยน Cascade ดันเปิดทางเข้าไซต์ และโยน Cove ครอบเพื่อนขณะกำลังวางสไปก์เพื่อกันกระสุนสวน',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ปล่อย Cascade พุ่งสวนทางเข้าเพื่อสโลว์ศัตรูที่กำลังวิ่งเข้ามา ใช้ High Tide กั้นทางเข้าไซต์หลัก และใช้ Reckoning (อัลติ) เปิดสลบศัตรูยกไซต์เพื่อเคลียร์ Retake',
+                    abilities: [
+                        {k: 'Cascade (C)', d: 'ปล่อยคลื่นน้ำพุ่งออกไปด้านหน้า ทะลุกำแพงได้ กดใชีกครั้งเพื่อหยุดคลื่น ศัตรูที่เดินผ่านจะติดสถานะสโลว์'},
+                        {k: 'Cove (Q)', d: 'ขว้างทรงกลมวารีที่กลายเป็นโดมน้ำกันกระสุนปืน สามารถป้องกันการยิงเพื่อกู้หรือวางสไปก์ได้ปลอดภัยขึ้น'},
+                        {k: 'High Tide (E)', d: 'ยิงม่านน้ำยาวไปข้างหน้า สามารถกดค้างเลี้ยวทิศทางเพื่อสร้างกำแพงน้ำคุมพื้นที่ บังวิสัยทัศน์ศัตรู'},
+                        {k: 'Reckoning (X)', d: 'ปลดปล่อยพลังน้ำพุเดือดปกคลุมพื้นที่ขนาดใหญ่ ศัตรูในพื้นที่จะถูกระเบิดน้ำพุจู่โจมเป็นจังหวะ ทำให้ติดสถานะมึนงง (Concuss)'}
+                    ]
+                },
+                {
+                    id: 'omen',
+                    name: 'Omen',
+                    subTag: 'Controller',
+                    image: '600px-Omen_Artwork.png',
+                    isTransparent: true,
+                    isWeapon: false,
+                    desc: 'เงาร้ายไร้ตัวตน คุมควันทะลุกำแพง เทเลพอร์ตป่วนมุมมอง',
+                    overview: 'Omen เด่นเรื่องความลึลับและการสร้างความปั่นป่วน สามารถวางควันได้ระยะไกลทะลุสิ่งกีดขวาง และหลอกลวงตำแหน่งด้วยการเทเลพอร์ต',
+                    story: 'Omen เป็นเงาร้ายความทรงจำแหลกสลาย เขาจำอดีตของตัวเองแทบไม่ได้ รู้เพียงว่าร่างกายถูกสลายเป็นเงาพลังงาน Radienite เขาเดินทางค้นหาความจริงเกี่ยวกับสิ่งที่เกิดขึ้นกับตนเอง และใช้พลังแห่งความมืดมิดคอยโฉบสังหารศัตรูจากมุมที่คาดไม่ถึง',
+                    info: [ {l: 'ตำแหน่ง', v: 'Controller'}, {l: 'ประเทศ', v: 'ไม่ระบุ (Unknown)'}, {l: 'สไตล์', v: 'Infiltration / Mind Games'} ],
+                    pros: [
+                        'หมอกควัน Dark Cover สามารถรีชาร์จคูลดาวน์กลับมาใช้ใหม่ได้ตลอดทั้งรอบ',
+                        'สกิล Paranoia ตาบอดทะลุกำแพงเป็นแนวกว้างที่ทรงพลังที่สุดในเกม',
+                        'มีความคล่องตัวสูง สามารถขึ้นที่สูงหรือย้ายจุดดักด้วย Shrouded Step'
+                    ],
+                    cons: [
+                        'ต้องใช้เวลาปรับมุมมองวางควันระยะไกล อาจทำให้เสียจังหวะป้องกันตัวชั่วขณะ',
+                        'สกิลวาร์ปมีเสียงเตือน ศัตรูที่หูไวอาจจับทิศทางและยิงสวนได้',
+                        'อัลติวาร์ป (From the Shadows) ถูกยิงยกเลิกได้หากวาร์ปไปโผล่หน้าศัตรู'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> วาง Dark Cover ปิดมุมสูงและช่องดักของฝั่งกัน ยิง Paranoia ทะลุกำแพงอัดใส่ไซต์เพื่อให้ศัตรูติดตาบอด จากนั้นใช้ Shrouded Step วาร์ปเข้ามุมอับสายตาเพื่อเก็บคิล',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> วาง One-Way Smoke (ควันมุมลอย) ตรงทางเข้าเพื่อมองเห็นเท้าศัตรูก่อนที่ศัตรูจะเห็นเรา และใช้ From the Shadows (อัลติ) วาร์ปไปเก็บสไปก์ที่ตกอยู่ หรือวาร์ปไปตลบหลัง',
+                    abilities: [
+                        {k: 'Shrouded Step (C)', d: 'สร้างพลังงานเงาแล้วเทเลพอร์ตไปยังจุดที่กำหนดในระยะสายตาอย่างรวดเร็ว'},
+                        {k: 'Paranoia (Q)', d: 'ยิงคลื่นเงาออกไปด้านหน้าทะลุกำแพง ทำให้ศัตรูทุกคนที่สัมผัสติดสถานะตาบอดและหูดับระยะใกล้'},
+                        {k: 'Dark Cover (E)', d: 'ส่งลูกบอลเงาสร้างหมอกควันทรงกลมในระยะไกล สามารถทะลุกำแพงไปวางตำแหน่งที่ต้องการได้'},
+                        {k: 'From the Shadows (X)', d: 'เลือกจุดใดก็ได้ในแผนที่เพื่อเทเลพอร์ตไปทันที สามารถกด canceled เพื่อยกเลิกกลับมาจุดเดิมได้'}
+                    ]
+                },
+                {
+                    id: 'viper',
+                    name: 'Viper',
+                    subTag: 'Controller',
+                    image: 'images (2).jpg',
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'ควบคุมพื้นที่กว้างด้วยม่านพิษและก๊าซพิษ ทำให้เลือดศัตรูที่สัมผัสลดลง',
+                    overview: 'Viper เด่นเรื่องการตัดวิสัยทัศน์และการกั้นพื้นที่ระยะยาว โดยใช้อุปกรณ์พิษที่ควบคุมการเปิด/ปิดได้ตามเกราะเชื้อเพลิง',
+                    story: 'Viper (Dr. Sabine Callas) นักเคมีชาวอเมริกันผู้ชาญฉลาดและเป็นหนึ่งในผู้ก่อตั้งองค์กร VALORANT Protocol ร่วมกับ Brimstone อดีตเคยเป็นนักวิทยาศาสตร์ที่สูญเสียทุกอย่างจากเหตุการณ์ปริศนา ทำให้เธอกลายเป็นคนเด็ดขาด เงียบขรึม และใช้อาวุธเคมีก๊าซพิษร้ายแรงในการบดขยี้ศัตรู',
+                    info: [ {l: 'ตำแหน่ง', v: 'Controller'}, {l: 'ประเทศ', v: 'สหรัฐอเมริกา'}, {l: 'สไตล์', v: 'Area Control'} ],
+                    pros: [
+                        'สามารถเปิดและปิดใช้งาน Toxic Screen / Poison Cloud ได้ตลอดเวลาตราบใดที่มีเชื้อเพลิง',
+                        'ศัตรูที่เดินผ่านพิษจะติดสถานะ Decay (เลือดลดทันที) ทำให้ดวลปืนได้เปรียบ',
+                        ' Viper\'s Pit (อัลติ) สามารถยึดครองพื้นที่ทั้งไซต์ได้อย่างเด็ดขาด'
+                    ],
+                    cons: [
+                        'ต้องบริหารจัดการเกจเชื้อเพลิง (Fuel) อย่างคุ้มค่า',
+                        'เมื่อวาง Toxic Screen หรือ Poison Cloud ไปแล้ว ไม่สามารถเก็บมาวางใหม่ในจุดอื่นได้ง่าย',
+                        'พึ่งพาการจำ Lineup สกิล Snake Bite เพื่อถ่วงเวลาแก้สไปก์'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> ยิง Toxic Screen ตัดผ่านไซต์เป็นแนวยาวเพื่อแบ่งพื้นที่ เล็งยิง Snake Bite ถ่วงเวลาใส่จุดวางสไปก์จากระยะไกลเมื่อสไปก์ถูกติดตั้งเรียบร้อยแล้ว',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> เปิดใช้ Toxic Screen และ Poison Cloud สลับกันเพื่อกั้นทางเข้าไซต์เมื่อได้ยินเสียงศัตรู กาง Viper\'s Pit ครอบไซต์ไว้เพื่อบังคับให้ศัตรูต้องเดินเข้ามาเสียเลือดเล่นในหมอกพิษ',
+                    abilities: [
+                        {k: 'Toxic / Fuel (Passive)', d: 'สกิล Poison Cloud และ Toxic Screen ใช้เกจเชื้อเพลิงร่วมกัน ศัตรูที่เดินผ่านพิษจะติดสถานะ Decay เลือดลดลงทันที'},
+                        {k: 'Snake Bite (C)', d: 'ยิงแคปซูลกรดพิษกระจายบนพื้น สร้างความเสียหายและทำให้ศัตรูติดสถานะ Vulnerable'},
+                        {k: 'Poison Cloud (Q)', d: 'ขว้างเครื่องปล่อยก๊าซพิษทรงกลม กดเปิด/ปิดเพื่อสร้างควันพิษได้ตลอดเวลาตราบใดที่มีเชื้อเพลิง'},
+                        {k: 'Toxic Screen (E)', d: 'ยิงเครื่องปล่อยพิษเป็นแนวยาว กดเปิด/ปิดเพื่อสร้างกำแพงหมอกพิษขนาดใหญ่ปิดวิสัยทัศน์'},
+                        {k: 'Viper\'s Pit (X)', d: 'ฉีดพ่นก๊าซพิษปกคลุมพื้นที่ขนาดใหญ่ ลดเลือดศัตรูในกลุ่มหมอกเหลือ 1 และเน้นวิสัยทัศน์ของ Viper ให้มองเห็นศัตรูชัดเจน'}
+                    ]
+                },
+
+                // --- 4. SENTINEL ---
+                {
+                    id: 'cypher',
+                    name: 'Cypher',
+                    subTag: 'Sentinel',
+                    image: 'Cypher_Artwork.png',
+                    isTransparent: true,
+                    isWeapon: false,
+                    desc: 'จอมสลับสับเปลี่ยนข่าวกรอง วางกล้องและดักจับความเคลื่อนไหวศัตรู',
+                    overview: 'Cypher เป็นราชาแห่งการเก็บข้อมูลและการป้องกันไซต์ด้วยตัวคนเดียว เขาสามารถสอดส่องทุกความเคลื่อนไหวของศัตรูได้โดยไม่ต้องเปิดเผยตัวเอง',
+                    story: 'Cypher (Aamir El Amari) นายหน้าข่าวกรองชาวโมร็อกโกผู้ลึกลับ เขาปิดบังใบหน้าอยู่ใต้สวมหมวกและหน้ากากเสมอ Cypher เป็นเครือข่ายสอดส่องสายลับเคลื่อนที่ที่ไม่มีสิ่งใดในแผนที่หลอดพ้นสายตาของเขาได้ เขาต่อสู้เพื่อปกป้องครอบครัวและบ้านเกิดในโมร็อกโกด้วยข้อมูลข่าวสาร',
+                    info: [ {l: 'ตำแหน่ง', v: 'Sentinel'}, {l: 'ประเทศ', v: 'โมร็อกโก'}, {l: 'สไตล์', v: 'Surveillance & Traps'} ],
+                    pros: [
+                        'ป้องกันไซต์คนเดียวได้แข็งแกร่งที่สุดด้วยคอมโบ Trapwire และ Cyber Cage',
+                        ' Spycam ให้ข้อมูลศัตรูได้ตลอดเวลาโดยไม่มีความเสี่ยงต่อชีวิต',
+                        ' Neural Theft เปิดเผยตำแหน่งศัตรูที่เหลือทุกคนในแผนที่ได้อย่างแม่นยำ'
+                    ],
+                    cons: [
+                        'หากศัตรูไม่เข้าไซต์ที่เฝ้าไว้ สกิลที่วางไว้อาจไม่ได้ใช้ประโยชน์เต็มที่',
+                        'กับดัก Trapwire สามารถถูกทำลายได้ด้วยสกิลระเบิดหรือการยิงทำลาย',
+                        'ไม่เหมาะกับการดวลปืนซึ่งหน้า ไร้สกิลช่วยในการสร้างความคล่องตัว'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> วาง Trapwire ดักทางซอยหลังเพื่อป้องกันศัตรู Flank (ตลบหลัง) ใช้ Spycam ส่องเช็กมุมอับในไซต์ก่อนให้เพื่อนเดินเข้า และใช้ Cyber Cage บดบังวิสัยทัศน์ขณะตั้งรับสไปก์',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ติดตั้ง Trapwire ซ่อนไว้ตรงทางเข้าหลักคู่กับ Cyber Cage เมื่อศัตรูเดินชนสลิง ให้เปิดกรงควันแล้วยิงทะลุควันเก็บคิลฟรี จากนั้นใช้ Spycam คอยส่องดูการ Rotate',
+                    abilities: [
+                        {k: 'Trapwire (C)', d: 'วางสลิงกับดักล่องหนระหว่างกำแพง หากศัตรูเดินชนจะติดสถานะเปิดเผยตำแหน่ง ถูกตรึง และเวียนหัว'},
+                        {k: 'Cyber Cage (Q)', d: 'ขว้างกับดักกรงควัน กดใช้เพื่อสร้างทรงกระบอกควันขัดขวางวิสัยทัศน์ และส่งเสียงเตือนเมื่อมีศัตรูเดินผ่าน'},
+                        {k: 'Spycam (E)', d: 'ติดตั้งกล้องสอดส่อง สามารถกดสลับไปดูมุมมองกล้องและยิงลูกดอกมาร์กตำแหน่งศัตรูได้'},
+                        {k: 'Neural Theft (X)', d: 'ใช้อุปกรณ์ดึงข้อมูลจากศพศัตรูเพื่อเปิดเผยตำแหน่งของศัตรูที่เหลือทุกคนในแผนที่ทันที 2 ครั้ง'}
+                    ]
+                },
+                {
+                    id: 'sage',
+                    name: 'Sage',
+                    subTag: 'Sentinel',
+                    image: 'Sage_Artwork.png',
+                    isTransparent: true,
+                    isWeapon: false,
+                    desc: 'หมอหลวงสายซัพพอร์ต ฟื้นฟูเลือด เพื่อนร่วมทีม ชุบชีวิต และสร้างกำแพงน้ำแข็ง',
+                    overview: 'Sage คือเอเจนต์สายป้องการและฮีลเลอร์หลักประจำทีม สามารถเปลี่ยนจังหวะเสียเปรียบให้กลับมาได้เปรียบด้วยการฮีล ชะลอพื้นที่ และการชุบชีวิต',
+                    story: 'Sage (Ling Ying Wei) หญิงสาวชาวจีนผู้เปรียบเสมือนป้อมปราการแห่งความสงบสุข เธอเป็น Radiant ผู้สามารถควบคุมพลังงานชีวิตและผลึกหยกอัศจรรย์ เธอใช้พลังนี้ชุบชีวิตเพื่อนร่วมทีม ฟื้นฟูบาดแผล และปกป้องเพื่อนร่วมทีมในยามวิกฤต',
+                    info: [ {l: 'ตำแหน่ง', v: 'Sentinel'}, {l: 'ประเทศ', v: 'จีน'}, {l: 'สไตล์', v: 'Healer / Support'} ],
+                    pros: [
+                        'สามารถชุบชีวิตเพื่อนร่วมทีม (Resurrection) เปลี่ยนข้อเสียเปรียบด้านจำนวนคน',
+                        'กำแพง Barrier Orb ปิดกั้นเส้นทางหรือดันตัวขึ้นมุมแปลกๆ ได้ดี',
+                        'ฮีลเลอร์หลัก ช่วยเพิ่มโอกาสชนะดวลปืนให้เพื่อนร่วมทีมอย่างต่อเนื่อง'
+                    ],
+                    cons: [
+                        'กำแพงน้ำแข็งมีราคาแพง (400 Creds) และถูกยิงทำลายได้ง่ายในช่วงแรกที่ตั้ง',
+                        'สกิลฮีลมีคูลดาวน์ค่อนข้างนาน และฮีลตัวเองได้น้อยกว่าฮีลเพื่อน',
+                        'ไม่มีสกิลสแกนหรือเก็บข้อมูลศัตรู'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> ตั้งกำแพง Barrier Orb กั้นสายตาศัตรูเพื่อเปิดทางให้เพื่อนวางสไปก์ได้อย่างปลอดภัย โยน Slow Orb ดักมุมที่ศัตรูจะ Rotate มา และคอยช่วยชุบชีวิตเพื่อนตัวเปิด',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> กางกำแพง Barrier Orb ตั้งแต่ต้นรอบเพื่อปิดทางเข้าหลักไซต์หนึ่ง หรือโยน Slow Orb ถ่วงเวลาทันทีที่ได้ยินเสียงบุก เพื่อรอให้เพื่อนร่วมทีม Rotate มาช่วยได้ทัน',
+                    abilities: [
+                        {k: 'Barrier Orb (C)', d: 'สร้างกำแพงหยกน้ำแข็งแข็งแกร่งปิดกั้นเส้นทาง สามารถดันตัวผู้เล่นขึ้นไปบนที่สูงได้'},
+                        {k: 'Slow Orb (Q)', d: 'ขว้างลูกแก้วสโลว์กระจายบนพื้น ทำให้ผู้เล่นทุกคนที่เดินผ่านเคลื่อนที่ช้าลงและส่งเสียงดัง'},
+                        {k: 'Healing Orb (E)', d: 'ฟื้นฟูพลังชีวิตให้กับเพื่อนร่วมทีมที่บาดเจ็บ หรือกดใช้กับตัวเองเพื่อฟื้นฟูเลือด'},
+                        {k: 'Resurrection (X)', d: 'เล็งเป้าไปยังศพของเพื่อนร่วมทีมที่เสียชีวิตเพื่อทำการชุบชีวิตกลับมาสู้ต่อด้วยเลือดเต็มทันที'}
+                    ]
+                },
+                {
+                    id: 'veto',
+                    name: 'Veto',
+                    subTag: 'Sentinel',
+                    image: 'images (3).jpg',
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'ผู้รักษากฎหมายชาวเซเนกัล สาย Anti-Utility ทำลายสกิลศัตรู',
+                    overview: 'Veto คือเอเจนต์สาย Sentinel ที่เน้นการหยุดยั้งคอมโบสกิลของฝั่งตรงข้าม สามารถสกัดกั้นสกิลที่ลอยเข้าใส่ และสร้างจุดยืนรับไซต์ที่แข็งแกร่งด้วยพลังการกลายพันธุ์',
+                    story: 'Veto เป็นผู้รักษากฎหมายชาวเซเนกัลผู้ได้รับพลังจากการกลายพันธุ์ของ Radienite ในระดับ DNA อย่างไร้ขีดจำกัด เขาเป็นคนสุขุม เยือกเย็น และมองว่าเทคโนโลยีกับสกิลที่มากเกินไปทำให้การต่อสู้เสื่อมถอย Veto เข้าร่วม VALORANT Protocol เพื่อใช้พลังกลายพันธุ์บดขยี้สกิลของศัตรู บังคับให้ทุกคนในสนามรบต้องต่อสู้กันด้วยความแม่นยำของกระสุนปืนเท่านั้น',
+                    info: [ {l: 'ตำแหน่ง', v: 'Sentinel'}, {l: 'ประเทศ', v: 'เซเนกัล (Senegal)'}, {l: 'สไตล์', v: 'Anti-Utility / Anti-Execute'} ],
+                    pros: [
+                        'Interceptor ทำลาย Utility สกิลของศัตรูที่ยิงเข้ามาระยะได้อย่างเด็ดขาด',
+                        ' Chokehold ยึดศัตรูให้อยู่กับที่และทำให้ติดหูดับ ช่วยให้ยิงยิงสวนได้ง่าย',
+                        'สกิล Evolution ทำให้แข็งแกร่งและป้องกันดีบัฟ เหมาะกับการดวลปืนงัดไซต์'
+                    ],
+                    cons: [
+                        'เครื่อง Interceptor ทำลายสกิลได้จำกัดจำนวนต่อรอบ',
+                        'ต้องคาดเดาทิศทางการบุกของศัตรูเพื่อเซ็ตอุปกรณ์ให้ถูกไซต์',
+                        'ไร้สกิลหมอกควันหรือการปิดวิสัยทัศน์ระยะยาว'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการเล่นฝั่งบุก:</strong> วาง Interceptor ป้องกันสกิลระเบิด/แฟลชสวนจากฝั่งกันขณะดันเข้าไซต์ ใช้ Chokehold ขว้างใส่ซอกดักยอดฮิตเพื่อตรึงศัตรูให้อยู่กับที่แล้วเข้าเคลียร์คิล',
+                    tacticsDef: '<strong>เทคนิคการเล่นฝั่งป้องกัน:</strong> ติดตั้ง Interceptor ไว้ตรงจุดรับสไปก์เพื่อทำลายแฟลชหรือลูกสแกนของศัตรู ขว้าง Chokehold ดักตรงประตูทางเข้าหลัก และเปิดใช้ Evolution ดวลปืนตรงๆ เมื่อศัตรูโถมเข้าไซต์',
+                    abilities: [
+                        {k: 'Chokehold (Q)', d: 'ขว้างสารกลายพันธุ์สร้างกับดัก ศัตรูที่เหยียบโดนจะถูกยึดอยู่กับที่ พร้อมติดสถานะหูดับ (Deafen) และเลือดลดชั่วคราว (Decay)'},
+                        {k: 'Crosscut (C)', d: 'วาง Vortex บนพื้น กดใช้อีกครั้งเพื่อเทเลพอร์ตกลับไปยังจุดที่วางไว้ได้อย่างรวดเร็วในระยะสายตา'},
+                        {k: 'Interceptor (E)', d: 'ติดตั้งอุปกรณ์สกัดกั้น ยิงหรือทำลาย Utility ทุกชนิดของศัตรูที่เคลื่อนที่แบบกระเด้งหรือยิงเข้ามาในเขตระยะ'},
+                        {k: 'Evolution (X)', d: 'เปิดใช้การกลายพันธุ์เต็มขั้น เพิ่มความเร็วการยิง ฟื้นฟูพลังชีวิต และป้องกันดีบัฟรวมถึงความเสียหายจากสกิลทั้งหมด'}
+                    ]
+                }
+            ],
+            weapons: [
+                {
+                    id: 'vandal',
+                    name: 'Vandal',
+                    subTag: 'Rifle',
+                    image: '600px-Vandal_ar-762_VALORANT.png',
+                    isMap: false,
+                    isTransparent: true,
+                    isWeapon: true,
+                    desc: 'ยิงเข้าหัวทีเดียวดับทุกระยะ (160 Damage) เหมาะสำหรับการยิงคมๆ และการ Tap วางเป้า',
+                    overview: 'Vandal คือปืนไรเฟิลหลักที่นิยมที่สุดในเกม ข้อดีคือไม่มี Damage Falloff (ดาเมจไม่ตกตามระยะทาง) สามารถสังหารศัตรูที่ใส่เกราะเต็ม 150 HP ได้ทันทีหากยิงโดนหัว',
+                    story: 'ปืนไรเฟิลจู่โจมระดับพรีเมียมที่ผลิตโดยอาณาจักรทหารเอกชน พัฒนาขึ้นเพื่อตอบสนองความต้องการด้านพลังทำลายล้างระยะไกล สามารถทะลวงเกราะหนักได้อย่างไร้ร่องรอย',
+                    info: [
+                        {l: 'ราคาซื้อ', v: '2,900 C'},
+                        {l: 'แมกกาซีน', v: '25 / 75 นัด'},
+                        {l: 'อัตราการยิง', v: '9.75 นัด/วิ'},
+                        {l: 'การเจาะเกราะ', v: 'สูง (High)'}
+                    ],
+                    damage: [
+                        { range: '0 - 50 เมตร', head: 160, body: 40, leg: 34 }
+                    ],
+                    pros: [
+                        'ยิงโดนหัวนัดเดียวดับทันทีในทุกระยะ (One-Tap Headshot Anywhere) โดยดาเมจไม่ตก',
+                        'กระสุนนัดแรกมีความแม่นยำสูง เหมาะสำหรับการยิงแบบ Tap หรือ Burst',
+                        'พลังเจาะทะลุกำแพงระดับสูง (High Wall Penetration)'
+                    ],
+                    cons: [
+                        'อัตราการยิง (Fire Rate) ช้ากว่า Phantom เล็กน้อย',
+                        'แรงถอยสูงและสเปรย์กระสุนควบคุมยากขึ้นเมื่อยิงค้างยาวนาน',
+                        'มีวิถีกระสุน (Tracer) ชัดเจน ทำให้ศัตรูรู้ตำแหน่งเมื่อยิงผ่านม่านควัน',
+                        'ความจุแมกกาซีนน้อยกว่า Phantom (25 นัด)'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการใช้:</strong> ใช้การวางเป้าในระดับหัว (Crosshair Placement) ดักรอจังหวะ Peek ในระยะกลางถึงไกล เน้นยิงทีละ 1-3 นัด ไม่ควรกดยิงค้างสเปรย์ยาวเกินไป',
+                    tacticsDef: '<strong>เทคนิคการป้องกัน:</strong> วางเป้าดักตรงมุมแคบระยะไกล หากศัตรูเดินโผล่หัวเข้ามาในเป้าให้สะบัดยิงนัดเดียวทันทีเพื่อเก็บ First Blood ให้ทีม',
+                    abilities: [
+                        {k: 'One-Tap Headshot Anywhere', d: 'ดาเมจยิงหัว 160 ดับศัตรูเกราะหนักทันที ไม่ว่าจะยิงจากระยะใกล้หรือไกลสุดแผนที่'},
+                        {k: 'First Shot Accuracy', d: 'กระสุนนัดแรกนิ่งมาก เหมาะสำหรับสไตล์การยิงแบบ Tap (ยิงทีละนัด) หรือ Burst (ยิงทีละ 2-3 นัด)'},
+                        {k: 'Wall Penetration', d: 'พลังเจาะทะลุกำแพงระดับสูง สามารถยิงทะลุสิ่งกีดขวางบางๆ เพื่อสังหารศัตรูได้ดี'}
+                    ]
+                },
+                {
+                    id: 'phantom',
+                    name: 'Phantom',
+                    subTag: 'Rifle',
+                    image: '600px-Phantom_sw-acr_VALORANT.png',
+                    isMap: false,
+                    isTransparent: true,
+                    isWeapon: true,
+                    desc: 'ปืนไรเฟิลติดเก็บเสียง ยิงรัว คุมแรงถอยง่าย และไม่ทิ้งวิถีกระสุนผ่านหมอกควัน',
+                    overview: 'Phantom เป็นหนึ่งในสองปืนหลักยอดนิยม เด่นด้านอัตราการยิงที่เร็ว ควบคุมสเปรย์ง่าย และไร้วิถีกระสุนให้ศัตรูเห็น',
+                    story: 'ปืนจู่โจมซายเลนเซอร์ระดับท็อป เหมาะสำหรับการซุ่มยิงและการบุกทะลวงควันโดยไม่เปิดเผยตำแหน่งยิง',
+                    info: [ {l: 'ราคา', v: '2,900 Creds'}, {l: 'ประเภท', v: 'Rifle'}, {l: 'ความแรงหัว (0-15m)', v: '156 ดาเมจ (1-Hit Kill)'} ],
+                    damage: [
+                        { range: '0 - 15 เมตร', head: 156, body: 39, leg: 33 },
+                        { range: '15 - 30 เมตร', head: 140, body: 35, leg: 29 },
+                        { range: '30 - 50 เมตร', head: 124, body: 31, leg: 26 }
+                    ],
+                    pros: [
+                        'อัตราการยิงรัวสูง (Fire Rate) และคุมแรงถอยสเปรย์ได้ง่าย',
+                        'ไม่มีวิถีกระสุน (Tracer) ทำให้ยิงสวนในม่านควันได้ปลอดภัย',
+                        'สังหารนัดเดียวเข้าหัวในระยะ 0-15 เมตร',
+                        'แมกกาซีนจุเยอะ (30 นัด)'
+                    ],
+                    cons: [
+                        'หากระยะเกิน 15 เมตร ยิงเข้าหัวจะทำดาเมจไม่ตายในนัดเดียว (140 ดาเมจ)',
+                        'ประสิทธิภาพลดลงในการดวลระยะไกลมากๆ เมื่อเทียบกับ Vandal'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการใช้:</strong> เหมาะมากสำหรับการดันผ่านม่านควันและการยิงสเปรย์ใส่กลุ่มศัตรูในระยะสั้นถึงกลาง',
+                    tacticsDef: '<strong>เทคนิคการป้องกัน:</strong> ยืนยิงดักในม่านควันหรือซุ่มในมุมแคบ เพราะศัตรูจะไม่เห็นวิถีกระสุนว่ายิงมาจากมุมไหน'
+                },
+                {
+                    id: 'operator',
+                    name: 'Operator',
+                    subTag: 'Sniper',
+                    image: 'images.png',
+                    isMap: false,
+                    isTransparent: true,
+                    isWeapon: true,
+                    desc: 'ปืนสไนเปอร์พลังทำลายล้างสูงสุด ยิงเข้าลำตัวหรือหัวทีเดียวดับทันทีในทุกระยะ',
+                    overview: 'Operator หรือ OP คือปืนที่มีความรุนแรงที่สุดในเกม สามารถสอยศัตรูร่วงได้ในนัดเดียวหากยิงโดนส่วนลำตัวขึ้นไป ถือเป็นอาวุธคุมเลนระยะไกลที่ทรงพลังที่สุด',
+                    story: 'สุดยอดปืนสไนเปอร์ระบบโบลท์แอ็กชันที่ได้รับการออกแบบมาอย่างพิถีพิถัน หัวกระสุนขับเคลื่อนด้วยพลังงาน Radienite ความเร็วสูง ทำให้สามารถสยบเป้าหมายได้ในนัดเดียว',
+                    info: [
+                        {l: 'ราคาซื้อ', v: '4,700 C'},
+                        {l: 'แมกกาซีน', v: '5 / 10 นัด'},
+                        {l: 'อัตราการยิง', v: '0.6 นัด/วิ'},
+                        {l: 'การเจาะเกราะ', v: 'สูงมาก (High)'}
+                    ],
+                    damage: [
+                        { range: '0 - 50 เมตร', head: 255, body: 150, leg: 120 }
+                    ],
+                    pros: [
+                        'สังหารเป้าหมายได้ในนัดเดียวเมื่อยิงโดนส่วนลำตัวหรือหัว (1-Shot Body/Head Kill)',
+                        'ระบบซูม 2 ระดับ (2.5x / 5.0x) ช่วยให้คุมพื้นที่ระยะไกลมากๆ ได้อย่างมีประสิทธิภาพ',
+                        'พลังเจาะทะลุกำแพงระดับสูงมาก สามารถยิงเก็บศัตรูหลังกำแพงหนาได้ดี',
+                        'กดดันไม่ให้ศัตรูโผล่ออกมา Peek ในระยะไกลได้ดีเยี่ยม'
+                    ],
+                    cons: [
+                        'ราคาแพงที่สุดในเกม (4,700 Creds) มีความเสี่ยงสูงหากตายแล้วปืนตกให้ศัตรู',
+                        'ความเร็วในการเคลื่อนที่ช้ามาก และเข้าสู่โหมดซูมช้า',
+                        'ยิงพลาดนัดแรกแล้วจะเปิดโอกาสให้ศัตรูสวนคืนได้ง่ายเนื่องจากอัตราสับไกช้า (0.6 นัด/วิ)',
+                        'ความแม่นยำต่ำมากหากยิงขณะเคลื่อนที่หรือยิงแบบไม่สโคป (No-Scope)'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการใช้:</strong> ใช้ยิงดักพื้นที่เปิดกว้างหรือเลนยาวเพื่อเก็บตัวเปิดของฝั่งกัน ไม่ควรนำไปเป็นตัวเดินเปิดเช็กมุมแคบในไซต์',
+                    tacticsDef: '<strong>เทคนิคการป้องกัน:</strong> วางสโคปส่องดักทางเข้าหลัก (Chokepoint) ยิงสังหารตัวแรกที่เดินโผล่มาแล้วรีบใช้สกิลหลบเข้าที่ซ่อนเพื่อตั้งหลักยิงนัดถัดไป',
+                    abilities: [
+                        {k: 'One-Shot Body Kill', d: 'ยิงโดนลำตัว (150 Dmg) หรือหัว (255 Dmg) จะสังหารศัตรูที่เกราะเต็มได้ทันทีในนัดเดียว'},
+                        {k: 'Dual Scope Zoom', d: 'เล็งซูมได้ 2 ระดับ (2.5x และ 5x) ช่วยให้มองเห็นและเก็บเป้าหมายในระยะไกลได้อย่างแม่นยำ'},
+                        {k: 'High Wall Penetration', d: 'สามารถยิงทะลุกำแพงหนาได้ดีเยี่ยม เหมาะกับการยิงดักผ่านมุมกำแพง'}
+                    ]
+                },
+                {
+                    id: 'classic',
+                    name: 'Classic',
+                    subTag: 'Sidearm',
+                    image: 'Classic..jpg',
+                    isMap: false,
+                    isTransparent: true,
+                    isWeapon: true,
+                    desc: 'ปืนพกเริ่มต้นฟรีประจำตัวผู้เล่น โดดเด่นด้วยโหมดการยิง 2 แบบ ทั้งยิงทีละนัดและยิงรวดเดียว 3 นัดระยะกระชั้นชิด',
+                    overview: 'Classic เป็นปืนพกมาตรฐานที่แจกฟรีทุกรอบ มีความแม่นยำสูงขณะยิงนัดแรก และมีโหมดยิงขวา (Burst) ที่ทรงพลังในระยะใกล้',
+                    story: 'อาวุธพกพามาตรฐานของเจ้าหน้าที่ VALORANT ออกแบบมาให้มีความยืดหยุ่นสูงและพกพาสะดวก เหมาะกับการใช้งานในรอบ Eco หรือสถานการณ์ฉุกเฉิน',
+                    info: [ {l: 'ราคา', v: '0 Creds'}, {l: 'ประเภท', v: 'Sidearm'}, {l: 'ความแรงหัว (0-20m)', v: '78 ดาเมจ'} ],
+                    damage: [
+                        { range: '0 - 30 เมตร', head: 78, body: 26, leg: 22 },
+                        { range: '30 - 50 เมตร', head: 66, body: 22, leg: 18 }
+                    ],
+                    pros: [
+                        'ฟรี ไม่เสียเงินในรอบซื้อของ',
+                        'การยิงคลิกขวา (Burst 3 นัด) มีความรุนแรงสูงมากในระยะใกล้',
+                        'ความเร็วในการเคลื่อนที่ขณะถือปืนสูงมาก'
+                    ],
+                    cons: [
+                        'ดาเมจเบาเมื่อเจอศัตรูที่ใส่เกราะหนัก',
+                        'การยิงระยะไกลต้องอาศัยการคุมจังหวะเพราะอัตราสับไกช้า',
+                        'คลิกขวามีกระสุนสุ่มกระจายตัวสูงหากใช้ในระยะกลาง-ไกล'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการใช้:</strong> ใช้การยิงคลิกซ้ายถอดเกราะศัตรูในระยะไกล และเมื่อต้องเข้าเช็กมุมแคบหรือจัมป์เช็ก ให้เปลี่ยนเป็นคลิกขวาเพื่อสังหารศัตรูในนัดเดียว',
+                    tacticsDef: '<strong>เทคนิคการป้องกัน:</strong> ยืนดักในมุมแคบซอกประตู แล้วใช้คลิกขวายิงสวนทันทีที่ศัตรูเดินผ่านเข้าประตู'
+                },
+                {
+                    id: 'sheriff',
+                    name: 'Sheriff',
+                    subTag: 'Sidearm',
+                    image: 'Sheriff.jpg',
+                    isMap: false,
+                    isTransparent: true,
+                    isWeapon: true,
+                    desc: 'ปืนพกรีวอลเวอร์พลังทำลายสูง สามารถสังหารศัตรูได้ในนัดเดียวด้วยการยิงเข้าหัวในระยะไม่เกิน 30 เมตร',
+                    overview: 'Sheriff เป็นปืนพกที่มีราคาสูงที่สุด แต่แลกมาด้วยพลังการเจาะเกราะและความแรงระดับปืนไรเฟิล เหมาะกับผู้เล่นที่แม่นเป้าหัว',
+                    story: 'ปืนลูกโม่ขนาดใหญ่ที่ใช้กระสุนคาลิเบอร์สูง ได้รับความนิยมในหมู่ผู้เล่นสายยิงคมที่ต้องการพลิกเกมในรอบประหยัดงบ',
+                    info: [ {l: 'ราคา', v: '800 Creds'}, {l: 'ประเภท', v: 'Sidearm'}, {l: 'ความแรงหัว (0-30m)', v: '159 ดาเมจ (1-Hit Kill)'} ],
+                    damage: [
+                        { range: '0 - 30 เมตร', head: 159, body: 55, leg: 46 },
+                        { range: '30 - 50 เมตร', head: 145, body: 50, leg: 42 }
+                    ],
+                    pros: [
+                        'สามารถยิงเข้าหัวนัดเดียวดับ (One-tap) ได้ในระยะ 0-30 เมตร',
+                        'พลังการเจาะเกราะสูง (High Wall Penetration) ยิงทะลุกำแพงได้ดี',
+                        'เป็นตัวเลือกคุ้มค่าในรอบ Eco ที่ต้องการพลิกชนะ'
+                    ],
+                    cons: [
+                        'แรงถอยสูงมาก ไม่สามารถยิงรัวได้ ต้องคุมจังหวะอย่างพิถีพิถัน',
+                        'บรรจุกระสุนได้น้อยเพียง 6 นัดต่อแมกกาซีน',
+                        'หากยิงพลาดนัดแรกจะตกเป็นเป้าหมายได้ง่าย'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการใช้:</strong> เน้นการค่อยๆ โผล่เล็ง (Peek) ทีละมุม ยิงช้าๆ แต่ชัวร์เข้าหัวศัตรู หลีกเลี่ยงการกดสับไกรัวๆ',
+                    tacticsDef: '<strong>เทคนิคการป้องกัน:</strong> วางเป้าปืนไว้ในระดับหัวตรงมุมที่ศัตรูจะเดินผ่าน แล้วกดนัดเดียวเมื่อศัตรูเดินเข้าเป้า'
+                },
+                {
+                    id: 'ares',
+                    name: 'Ares',
+                    subTag: 'Machine Gun',
+                    image: '600px-Ares_lsw-rf_VALORANT.png',
+                    isMap: false,
+                    isTransparent: true,
+                    isWeapon: true,
+                    desc: 'ปืนกลเบาราคาย่อมเยา กระสุนเยอะ ยิงทะลุกำแพงแรง เหมาะกับการยิงสกัดกลุ่มศัตรู',
+                    overview: 'Ares เป็นปืนกลระดับเริ่มต้นที่ยิงทะลุกำแพงได้ดีเยี่ยม (High Penetration) และจะยิ่งยิงเร็วขึ้นเรื่อยๆ เมื่อกดค้าง',
+                    story: 'ปืนกลเบาที่ถูกสร้างมาเพื่อการยิงสนับสนุนและกดดันพื้นที่ สามารถเจาะทะลุกำแพงและสิ่งกีดขวางได้อย่างมีประสิทธิภาพ',
+                    info: [ {l: 'ราคา', v: '1,600 Creds'}, {l: 'ประเภท', v: 'Machine Gun'}, {l: 'ความแรงหัว (0-30m)', v: '72 ดาเมจ'} ],
+                    damage: [
+                        { range: '0 - 30 เมตร', head: 72, body: 30, leg: 25 },
+                        { range: '30 - 50 เมตร', head: 67, body: 28, leg: 23 }
+                    ],
+                    pros: [
+                        'ราคาคุ้มค่า เหมาะสำหรับรอบที่งบปานกลาง (Force Buy)',
+                        'พลังการยิงเจาะทะลุกำแพงสูงมาก (High Wall Penetration)',
+                        'แมกกาซีนใหญ่จุถึง 50 นัด ยิงกดดันได้ต่อเนื่อง'
+                    ],
+                    cons: [
+                        'เวลาในการควักปืนและการรีโหลดค่อนข้างช้า',
+                        'ความเร็วในการเคลื่อนที่ลดลงเมื่อถือปืน',
+                        'นัดแรกๆ อัตราการยิงจะช้าก่อนจะค่อยๆ เร็วขึ้น'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการใช้:</strong> ใช้ยิงสแกนทะลุกำแพงหรือควันในจุดที่คาดว่ามีศัตรูซุ่มอยู่เพื่อทำดาเมจฟรี',
+                    tacticsDef: '<strong>เทคนิคการป้องกัน:</strong> นั่งยิงเล็งสโคป (ADS) ยิงอัดใส่ทางแคบที่มีศัตรูวิ่งกรูเข้ามาเพื่อตั้งรับ'
+                },
+                {
+                    id: 'odin',
+                    name: 'Odin',
+                    subTag: 'Machine Gun',
+                    image: '600px-Odin_hmg-50_VALORANT.png',
+                    isMap: false,
+                    isTransparent: true,
+                    isWeapon: true,
+                    desc: 'ปืนกลหนักจอมทำลายล้าง อัตราการยิงรวดเร็ว รุนแรง และเจาะทะลุกำแพงได้หนาที่สุด',
+                    overview: 'Odin คือราชาแห่งการยิงทะลุกำแพง (Wallbang) ด้วยแมกกาซีน 100 นัดและอัตราการยิงที่รวดเร็วเมื่อคลิกขวาเล็งสโคป',
+                    story: 'อาวุธหนักระดับสูงสุดทรงพลัง สามารถทำลายล้างศัตรูยกทีมหลังสิ่งกีดขวางได้อย่างรวดเร็วด้วยห่ากระสุน',
+                    info: [ {l: 'ราคา', v: '3,200 Creds'}, {l: 'ประเภท', v: 'Machine Gun'}, {l: 'ความแรงหัว (0-30m)', v: '95 ดาเมจ'} ],
+                    damage: [
+                        { range: '0 - 30 เมตร', head: 95, body: 38, leg: 32 },
+                        { range: '30 - 50 เมตร', head: 77, body: 31, leg: 26 }
+                    ],
+                    pros: [
+                        'พลังเจาะทะลุกำแพงสูงที่สุดในเกม ยิงสังหารผ่านสิ่งกีดขวางได้ง่ายดาย',
+                        'ความจุแมกกาซีนมหาศาล 100 นัด ยิงกดดันต่อเนื่องได้ยาวนาน',
+                        'เมื่อเปิดสโคปยิง (Alt-Fire) จะยิงด้วยความเร็วสูงสุดทันทีโดยไม่ต้องรอรอบหมุน'
+                    ],
+                    cons: [
+                        'ราคาแพงมากถึง 3,200 Creds',
+                        'น้ำหนักมาก ทำให้เคลื่อนที่ได้ช้ามาก',
+                        'ระยะเวลาการเปลี่ยนแมกกาซีน (Reload) นานมาก'
+                    ],
+                    tacticsAtk: '<strong>เทคนิคการใช้:</strong> ใช้ยิงกวาดเปิดทางใส่จุดซุ่มยิงยอดฮิต ยิงอัดผ่านประตูและกำแพงไม้เพื่อกดดันฝั่งกัน',
+                    tacticsDef: '<strong>เทคนิคการป้องกัน:</strong> แท็กทีมกับเอเจนต์สแกน (เช่น Sova/Cypher) แล้วยิงสเปรย์อัดกำแพงใส่ศัตรูที่กำลังดันเข้ามา'
+                }
+            ],
+            maps: [
+                {
+                    id: 'ascent',
+                    name: 'Ascent',
+                    subTag: 'Map',
+                    image: 'acer.jpg',
+                    minimap: '675px-VALORANT_Ascent_2022_Top.png',
+                    isMap: true,
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'แผนที่เมืองลอยฟ้าสไตล์อิตาลี เด่นเรื่องพื้นที่ Mid ที่กว้างขวาง และกลไกสวิตช์ปิด-เปิดประตูเหล็กเสริมเกราะ',
+                    overview: 'Ascent เป็นแผนที่คลาสสิกทรงมาตรฐานที่มี 2 ไซต์ (A / B) หัวใจสำคัญของการชนะแผนที่นี้อยู่ที่การยึดพื้นที่ตรงกลาง (Mid Control) เพื่อสร้างความซับซ้อนในการเข้าโจมตีหรือป้องกัน',
+                    story: 'ซากเมืองในอิตาลีที่ลอยขึ้นสู่ท้องฟ้าหลังจากเหตุการณ์ขัดข้องอย่างรุนแรงของพลังงาน Radienite กลายเป็นจุดยุทธศาสตร์สำคัญที่ทีม VALORANT ต้องเข้าควบคุมสวิตช์ความปลอดภัยประตูเหล็กเพื่อรักษาความสมดุลของพื้นที่',
+                    info: [ {l: 'ตำแหน่งไซต์', v: '2 ไซต์ (A / B)'}, {l: 'จุดยุทธศาสตร์', v: 'Mid Courtyard'}, {l: 'กลไกพิเศษ', v: 'ประตูเหล็กสวิตช์'} ],
+                    pros: [
+                        'พื้นที่ Mid กว้างขวาง เปิดโอกาสให้ทีมที่ยึด Mid ได้สามารถหมุนเวียน (Rotate) โจมตีได้หลากหลายทาง',
+                        'มีประตูเหล็กสวิตช์ในไซต์ A และ B ที่ช่วยปิดกั้นทางเข้าของฝั่งบุกได้อย่างเด็ดขาด',
+                        'โครงสร้างแผนที่มีมุมยิง Wallbang หลายจุด เหมาะกับปืนเจาะเกราะสูงอย่าง Vandal หรือ Operator',
+                        'เล่นง่ายสำหรับผู้เล่นสายซุ่มยิง (Sniper/Operator) ในพื้นที่ระยะไกลบริเวณ Mid และ A Main'
+                    ],
+                    cons: [
+                        'ทางเข้าหลักของทั้ง Site A (A Main) และ Site B (B Main) เป็นช่องแคบ (Chokepoint) ที่ฝั่งป้องกันสกัดได้ง่ายมาก',
+                        'หากฝั่งบุกเสียพื้นที่ Mid จะทำให้การขยับไปไซต์อื่นทำได้ลำบากและถูกดักทางได้ง่าย',
+                        'ประตูเหล็กสวิตช์ยิงทำลายได้ ทำให้หากไม่เฝ้าไว้ ศัตรูอาจยิงพังประตูเข้ามาแบบไม่ทันตั้งตัว',
+                        'ตำแหน่งรับในไซต์มีจำกัดและตกเป็นเป้าหมายสกิลสแกน/ระเบิดได้ง่าย'
+                    ],
+                    tacticsAtk: '<strong>กลยุทธ์การบุก (Attacker Strategy):</strong><br>• <strong>ยึด Mid ให้ได้:</strong> อย่าบุกยัดแค่ B Main หรือ A Main ตรงๆ เพราะจะโดนสกัดง่าย ควรแบ่งคนไปคุม Mid Catwalk หรือ Mid Market เพื่อบีบให้ฝั่งกันต้องแยกประสาทรับ<br>• <strong>ใช้สกิลเปิดประตูแล้วรีบกดสวิตช์:</strong> เมื่อยึดไซต์ได้ ให้รีบกดสวิตช์ปิดประตูเหล็กทันที เพื่อบังคับให้ฝั่ง Retake ต้องเสียเวลาและเสียงในการยิงประตูพัง<br>• <strong>ใช้สกิลสแกน/แฟลชลีดนำ:</strong> ใช้ Sova, Fade หรือ KAY/O สแกนหาคนเฝ้ามุมแคบก่อนดันเข้าไซต์เสมอ',
+                    tacticsDef: '<strong>กลยุทธ์การป้องกัน (Defender Strategy):</strong><br>• <strong>คุมพื้นที่ Mid ให้มั่น:</strong> ยืนดักด้วยปืน Operator หรือให้ Controller ลงควันปิด Mid Courtyard เพื่อไม่ให้ฝั่งบุกเดินเล่นได้ฟรี<br>• <strong>ใช้สกิลสกัด Chokepoint:</strong> เมื่อศัตรูเริ่มบุก A Main หรือ B Main ให้ประเคนสกิลชะลอทันที เช่น ม่านพิษ Viper, ไฟ Killjoy หรือลูกสแกน Sova เพื่อถ่วงเวลาให้เพื่อนร่วมทีม Rotate มาช่วย<br>• <strong>อย่าเพิ่งปิดประตูทันที:</strong> ปิดประตูเหล็กในจังหวะที่ศัตรูรุมบุกเข้ามา เพื่อตัดขาดทีมศัตรูออกจากกัน'
+                },
+                {
+                    id: 'breeze',
+                    name: 'Breeze',
+                    subTag: 'Map',
+                    image: 'GPzCcC0XgAArrTg.jpg',
+                    minimap: '675px-Breeze_Top_Down_View.png',
+                    isMap: true,
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'เกาะเขตร้อนพื้นที่เปิดกว้าง เด่นเรื่องการดวลปืนระยะไกล สไลเดอร์ทางลัด และประตูเหล็กหมุนได้',
+                    overview: 'Breeze เป็นแผนที่ขนาดใหญ่ที่มีพื้นที่เปิดกว้างขวาง เหมาะสำหรับอาวุธยิงระยะไกลและการควบคุมพื้นที่ด้วยม่านควันแนวยาวอย่าง Viper หรือ Harbor',
+                    story: 'เกาะเขตร้อนปริศนาใจกลางมหาสมุทรแอตแลนติก เต็มไปด้วยซากเรืออับปางและเทคโนโลยีโบราณ เป็นฐานปฏิบัติการลับสำคัญที่มีการสะสมพลังงาน Radienite',
+                    info: [ {l: 'ตำแหน่งไซต์', v: '2 ไซต์ (A / B)'}, {l: 'จุดยุทธศาสตร์', v: 'Mid Hall & Cave'}, {l: 'กลไกพิเศษ', v: 'สไลเดอร์ / ประตูหมุน'} ],
+                    pros: [
+                        'พื้นที่กว้างเปิดโอกาสให้คนแม่นปืนระยะไกล (Vandal / Operator) ดึงเปรียบได้สูง',
+                        'มีช่องทางลัด (Chute/Slide) ใน Mid Hall สำหรับข้ามพื้นที่ได้อย่างรวดเร็ว',
+                        'ไซต์ A มีจุดยิงและเข้าโจมตีได้หลากหลายทิศทาง ทั้งจาก Cave, A Main และ Mid'
+                    ],
+                    cons: [
+                        'หมอกควันทรงกลมทั่วไปปิดพื้นที่ได้ไม่มิด ต้องพึ่งพา Controller ม่านยาวเป็นหลัก',
+                        'พื้นที่กว้างทำให้ยากต่อการเช็กมุมทั้งหมดหากไม่มีเอเจนต์สายสแกนหาข่าว',
+                        'การ Rotate ข้ามไซต์ใช้เวลานานหากเสียพื้นที่ตรงกลาง'
+                    ],
+                    tacticsAtk: '<strong>กลยุทธ์การบุก (Attacker Strategy):</strong><br>• <strong>ใช้ม่านพิษกั้นสายตา:</strong> ให้ Viper วางม่านพิษตัดครึ่งไซต์เพื่อปิดมุมซุ่มยิงระยะไกลของฝั่งกัน<br>• <strong>คุม Mid Hall:</strong> ส่งสายบุกไปกดดัน Mid Hall เพื่อบีบให้ฝั่งกันพะวงการโดนตลบหลัง<br>• <strong>ตั้งแนวปืนระยะไกล:</strong> ใช้ Operator หรือ Vandal เฝ้าเลนเปิดเพื่อตัดตัวฝั่งกันที่พยายาม Peek',
+                    tacticsDef: '<strong>กลยุทธ์การป้องกัน (Defender Strategy):</strong><br>• <strong>ใช้อาวุธระยะไกลดักยิง:</strong> ใช้ Operator ยืนประจำที่ A Site หรือ Midเพื่อเก็บตัวเปิดของฝั่งบุก<br>• <strong>เซ็ตป้อม/กับดักชะลอการบุก:</strong> วางกับดัก Cypher หรือป้อม Killjoy ไว้ที่ B Main เพื่อชะลอการยัดไซต์<br>• <strong>สื่อสารการ Rotate:</strong> เนื่องจากแผนที่ใหญ่มาก หากเห็นศัตรูทุ่มมาไซต์ไหนให้รีบแจ้งเพื่อนให้ขยับทันที'
+                },
+                {
+                    id: 'abyss',
+                    name: 'Abyss',
+                    subTag: 'Map',
+                    image: 'abss.jpg',
+                    minimap: 'rmqrrer07b8f1.jpeg',
+                    isMap: true,
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'แผนที่ไร้ขอบตกเหวตายได้! เด่นเรื่องทางเชื่อมความสูงหลายชั้น และการใช้สกิลผลักศัตรูตกแผนที่',
+                    overview: 'Abyss เป็นแผนที่แรกของเกมที่ไม่มีกำแพงกั้นขอบสนาม ผู้เล่นสามารถตกเหวเสียชีวิตได้ทันที เพิ่มมิติการต่อสู้ด้วยพื้นที่ต่างระดับและการใช้สกิลเล่นกับสภาพแวดล้อม',
+                    story: 'ฐานที่ตั้งลึกลับขององค์กร Scions of Hourglass ที่ซ่อนตัวอยู่ใต้ถ้ำลึก ไร้ซึ่งรั้วกั้นความปลอดภัย ศัตรูหรือผู้เล่นที่พลาดพลั้งอาจดิ่งลงสู่ความมืดมิดก้นเหวได้ทุกเมื่อ',
+                    info: [ {l: 'ตำแหน่งไซต์', v: '2 ไซต์ (A / B)'}, {l: 'จุดยุทธศาสตร์', v: 'Mid Bridge & Vent'}, {l: 'กลไกพิเศษ', v: 'เหวไร้ขอบ (Environmental Death)'} ],
+                    pros: [
+                        'สามารถใช้สกิลที่มีแรงผลัก (เช่น สกิล Jett, Raze, Fade) ผลักศัตรูตกเหวเพื่อสังหารได้ทันที',
+                        'มีจุดกระโดดข้ามและทางเดินต่างระดับ สร้างจังหวะการบุกตลบหลังที่คาดไม่ถึง',
+                        'พื้นที่ไซต์เปิดกว้าง เหมาะกับการใช้สกิลประเพศสแกนและสโลว์เพื่อคุมพื้นที่'
+                    ],
+                    cons: [
+                        'เสี่ยงต่อการเดินตกเหวเสียชีวิตเองหากไม่ระมัดระวังหรือโดนสกิลก่อกวน',
+                        'ฝั่งกันสามารถดักทางตรงสะพานเชื่อม Mid ได้ง่ายถ้าฝั่งบุกไร้สกิลบดบังสายตา',
+                        'การตั้งรับในไซต์ต้องระวังมุมสูงและทางเชื่อมลอยฟ้าหลายทิศทาง'
+                    ],
+                    tacticsAtk: '<strong>กลยุทธ์การบุก (Attacker Strategy):</strong><br>• <strong>ใช้สกิลเปิดทางสะพาน Mid:</strong> ลงควันหรือแฟลชนำก่อนข้ามสะพาน Mid เพื่อป้องกันการโดนยิงตกหรือโดนดักสไนเปอร์<br>• <strong>ระวังขอบเหวขณะเข้าไซต์:</strong> อย่าเดินชิดขอบเหวเกินไปในขณะดวลปืน เพราะอาจโดนสกิลผลัก หรือก้าวพลาดตกเหวได้<br>• <strong>เช็กมุมสูงก่อนซูมยิง:</strong> ใช้โดรนหรือลูกสแกนเช็กพื้นที่ต่างระดับใน Site A และ B ก่อนดันทีมเข้าวางสไปก์',
+                    tacticsDef: '<strong>กลยุทธ์การป้องกัน (Defender Strategy):</strong><br>• <strong>ดักยิงคนกระโดดข้ามเลน:</strong> ฝั่งบุกมักจะกระโดดข้ามช่องว่าง ให้ดักยิงจังหวะอยู่กลางอากาศเพื่อทำดาเมจฟรี<br>• <strong>ใช้สกิลบีบตกเหว:</strong> วางสกิลกั้นหรือระเบิดดักไว้ตรงทางแคบติดขอบเหว บังคับให้ศัตรูต้องถอยหรือเสี่ยงตกเหว<br>• <strong>เล่นมุมต่างระดับ:</strong> ยืนบนจุดสูงของไซต์เพื่อสร้างความได้เปรียบทางสายตาก่อนที่ฝั่งบุกจะดันถึง'
+                },
+                {
+                    id: 'summit',
+                    name: 'Summit',
+                    subTag: 'Map',
+                    image: 'summig.jpg',
+                    minimap: 'HLbM9aKW0AA0nXp.jpg',
+                    isMap: true,
+                    isTransparent: false,
+                    isWeapon: false,
+                    desc: 'แผนที่บนยอดเขาสูงชัน เด่นเรื่องเส้นทางลาดเอียง ทางสโลป และยุทธศาสตร์การคุมพื้นที่สูง-ต่ำ',
+                    overview: 'Summit เน้นการต่อสู้ในพื้นที่ต่างระดับอย่างรุนแรง ตัวแผนที่มีเส้นทางลาดชันและโถงเชื่อมต่อที่บังคับให้ผู้เล่นต้องวางเป้าปืนในแนวดิ่งอย่างแม่นยำ',
+                    story: 'ศูนย์วิจัยและหอคอยสังเกตการณ์พลังงาน Radienite บนยอดเขาสูง สภาพอากาศและภูมิประเทศอันหนาวเย็นและชันกลายเป็นสมรภูมิสำคัญในการชิงพื้นที่ยุทธศาสตร์สูง',
+                    info: [ {l: 'ตำแหน่งไซต์', v: '2 ไซต์ (A / B)'}, {l: 'จุดยุทธศาสตร์', v: 'Summit High Ground'}, {l: 'กลไกพิเศษ', v: 'ทางลาดเอียง / โถงยิงแนวตั้ง'} ],
+                    pros: [
+                        'การยึด High Ground (พื้นที่สูง) ให้ความได้เปรียบในการมองเห็นและดวลปืนอย่างมาก',
+                        'มีมุมซุ่มและทางลาดที่ช่วยให้เอเจนต์สาย Mobility (Jett, Raze) แสดงประสิทธิภาพได้ดี',
+                        'ทางเดินระหว่างไซต์ค่อนข้างกระชับ ทำให้สามารถ Rotate มาช่วยเพื่อนได้ไว'
+                    ],
+                    cons: [
+                        'ฝั่งที่ต้องเดินขึ้นทางลาด (Low Ground) จะเสียเปรียบเรื่องมุมมองอย่างเห็นได้ชัด',
+                        'ตกเป็นเป้าสายตาของสกิลประเภทมึนงงหรือระเบิดลงพื้นได้ง่ายเนื่องจากพื้นที่แนวยาวแคบ',
+                        'ต้องใช้ความชำนาญในการวางเป้าปืน (Crosshair Placement) สูงกว่าปกติเพราะความสูงไม่เท่ากัน'
+                    ],
+                    tacticsAtk: '<strong>กลยุทธ์การบุก (Attacker Strategy):</strong><br>• <strong>ใช้สกิลล้างพื้นที่สูง:</strong> ก่อนจะดันขึ้นทางลาด ให้เคลียร์คนดักบน High Ground ด้วยสกิลระเบิดหรือแฟลชเสมอ<br>• <strong>บุกพร้อมกันหลายทาง:</strong> แยกทีมเข้า A Main และโถงเชื่อมเพื่อไม่ให้ฝั่งกันกระจุกยิงมาจากมุมสูงมุมเดียว<br>• <strong>ควันปิดมุมมองสไนเปอร์:</strong> ปิดควันตรงจุดเล็งระยะไกลบนยอดโถงเพื่อเปิดทางให้ทีมเดินขึ้นสโลปได้อย่างปลอดภัย',
+                    tacticsDef: '<strong>กลยุทธ์การป้องกัน (Defender Strategy):</strong><br>• <strong>ครองพื้นที่สูงไว้เสมอ:</strong> ตั้งแนวป้องกันบน High Ground เพื่อได้เปรียบเรื่องมุมมองการยิงหัว (Headshot Angle)<br>• <strong>ใช้สกิลชะลอตรงทางลาด:</strong> ปาสกิลไฟ สโลว์ หรือกรงควันดักตรงทางขึ้นลาดเอียง เพื่อขัดขวางการจั่วของฝั่งบุก<br>• <strong>Crossfire ซ้าย-ขวา:</strong> ยืนจับคู่กับเพื่อนในไซต์เพื่อทำ Crossfire ยิงดักฝั่งบุกที่เพิ่งดันพ้นเนินขึ้นมา'
+                }
+            ]
+        };
+
+        let currentCat = 'agents';
+
+        function renderCategory(category, filterSub = 'all') {
+            const container = document.getElementById(`grid-${category}`);
+            if(!container) return;
+            container.innerHTML = '';
+
+            let data = db[category];
+            if (filterSub !== 'all' && data) {
+                data = data.filter(item => item.subTag === filterSub);
+            }
+
+            if(data) {
+                data.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'item-card';
+                    card.onclick = () => showDetail(category, item.id);
+                    
+                    let extraClass = '';
+                    if (item.isTransparent) extraClass += ' transparent-bg';
+                    if (item.isWeapon) extraClass += ' weapon-img';
+                    if (item.isMap) extraClass += ' map-img';
+
+                    card.innerHTML = `
+                        <div class="card-img-box">
+                            <img src="${item.image}" class="card-img ${extraClass}" alt="${item.name}">
+                        </div>
+                        <div class="card-body">
+                            <span class="card-tag">${item.subTag}</span>
+                            <div class="card-title">${item.name}</div>
+                            <p class="card-desc">${item.desc}</p>
+                            <div class="card-btn">อ่านรายละเอียดและเนื้อเรื่อง <i class="fa-solid fa-chevron-right"></i></div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        }
+
+        /* สำหรับเรนเดอร์การ์ดเนื้อเรื่องในหมวด Story */
+        function renderStoryCategory() {
+            const container = document.getElementById('grid-story');
+            if(!container) return;
+            container.innerHTML = '';
+
+            db.agents.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.onclick = () => showDetail('agents', item.id);
+                
+                let extraClass = item.isTransparent ? ' transparent-bg' : '';
+
+                card.innerHTML = `
+                    <div class="card-img-box">
+                        <img src="${item.image}" class="card-img ${extraClass}" alt="${item.name}">
+                    </div>
+                    <div class="card-body">
+                        <span class="card-tag">${item.subTag} • ${item.info.find(i => i.l === 'ประเทศ') ? item.info.find(i => i.l === 'ประเทศ').v : ''}</span>
+                        <div class="card-title">${item.name}</div>
+                        <p class="card-desc">${item.story.substring(0, 110)}...</p>
+                        <div class="card-btn"><i class="fa-solid fa-book-open"></i> อ่านประวัติเนื้อเรื่องเต็ม</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function switchCategory(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`tab-${cat}`).classList.add('active');
+
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`view-${cat}`).classList.add('active');
+
+            if(cat === 'story') {
+                renderStoryCategory();
+            } else {
+                renderCategory(cat);
+            }
+        }
+
+        function filterSub(cat, sub, btn) {
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCategory(cat, sub);
+        }
+
+        function showDetail(cat, id) {
+            const item = db[cat].find(x => x.id === id);
+            if (!item) return;
+
+            const content = document.getElementById('detailContent');
+            
+            let extraClass = '';
+            if (item.isTransparent) extraClass += ' transparent-bg';
+            if (item.isWeapon) extraClass += ' weapon-img';
+            if (item.isMap) extraClass += ' map-img';
+
+            let damageTableHTML = '';
+            if (item.isWeapon && item.damage) {
+                damageTableHTML = `
+                    <div class="section-title"><i class="fa-solid fa-crosshairs"></i> ตารางความเสียหาย (Damage Profile)</div>
+                    <div class="damage-table-container">
+                        <table class="damage-table">
+                            <thead>
+                                <tr>
+                                    <th>ระยะการยิง</th>
+                                    <th><i class="fa-solid fa-bullseye"></i> ศีรษะ (Head)</th>
+                                    <th><i class="fa-solid fa-shirt"></i> ลำตัว (Body)</th>
+                                    <th><i class="fa-solid fa-socks"></i> ขา (Legs)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${item.damage.map(d => `
+                                    <tr>
+                                        <td><strong>${d.range}</strong></td>
+                                        <td class="head-dmg">${d.head} HP</td>
+                                        <td class="body-dmg">${d.body} HP</td>
+                                        <td class="leg-dmg">${d.leg} HP</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            // แสดงจุดเด่นและข้อเสีย (รองรับทั้ง Agents และ Weapons)
+            let prosConsHTML = '';
+            if (item.pros && item.cons) {
+                const prosConsTitle = item.isWeapon ? 'จุดเด่นและข้อเสียของอาวุธ' : 'จุดเด่นและข้อเสียของตัวละคร';
+                prosConsHTML = `
+                    <div class="section-title"><i class="fa-solid fa-scale-balanced"></i> ${prosConsTitle}</div>
+                    <div class="pros-cons-grid">
+                        <div class="pros-box">
+                            <h3><i class="fa-solid fa-circle-check"></i> จุดเด่น (Pros)</h3>
+                            <ul>
+                                ${item.pros.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="cons-box">
+                            <h3><i class="fa-solid fa-circle-xmark"></i> ข้อเสีย (Cons)</h3>
+                            <ul>
+                                ${item.cons.map(c => `<li>${c}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // แสดงเทคนิคและยุทธศาสตร์การใช้งาน (รองรับทั้ง Agents และ Weapons)
+            let tacticsHTML = '';
+            if (item.tacticsAtk && item.tacticsDef) {
+                const tacticsTitle = item.isWeapon ? 'เทคนิคและยุทธศาสตร์การใช้งาน' : 'เทคนิคและวิธีการเล่น (ฝ่ายบุก & ฝ่ายป้องกัน)';
+                tacticsHTML = `
+                    <div class="section-title"><i class="fa-solid fa-crosshairs"></i> ${tacticsTitle}</div>
+                    <div class="tactics-grid">
+                        <div class="tactic-card atk">
+                            <h3><i class="fa-solid fa-crosshairs"></i> เทคนิคการเล่นฝั่งบุก (Attacking)</h3>
+                            <p>${item.tacticsAtk}</p>
+                        </div>
+                        <div class="tactic-card def">
+                            <h3><i class="fa-solid fa-shield-halved"></i> เทคนิคการเล่นฝั่งป้องกัน (Defending)</h3>
+                            <p>${item.tacticsDef}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            let mapContentHTML = '';
+            if (item.isMap) {
+                mapContentHTML = `
+                    <div class="section-title"><i class="fa-solid fa-map"></i> ภาพบรรยากาศและแผนผังมินิแมป</div>
+                    <div class="map-images-grid">
+                        <div class="map-img-card">
+                            <img src="${item.image}" alt="ภาพบรรยากาศ ${item.name}">
+                            <p><i class="fa-solid fa-image"></i> ภาพบรรยากาศในแผนที่ (Overview)</p>
+                        </div>
+                        <div class="map-img-card">
+                            <img src="${item.minimap}" alt="มินิแมป ${item.name}">
+                            <p><i class="fa-solid fa-compass"></i> แผนผังมุมมองบน (Minimap Layout)</p>
+                        </div>
+                    </div>
+
+                    <div class="section-title"><i class="fa-solid fa-scale-balanced"></i> วิเคราะห์ข้อดี - ข้อเสียประจำแผนที่</div>
+                    <div class="pros-cons-grid">
+                        <div class="pros-box">
+                            <h3><i class="fa-solid fa-circle-check"></i> ข้อดี (Pros)</h3>
+                            <ul>
+                                ${item.pros.map(p => `<li>${p}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="cons-box">
+                            <h3><i class="fa-solid fa-circle-xmark"></i> ข้อเสีย (Cons)</h3>
+                            <ul>
+                                ${item.cons.map(c => `<li>${c}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section-title"><i class="fa-solid fa-chess"></i> แผนการเล่น ฝั่งบุก (Attacker) VS ฝั่งกัน (Defender)</div>
+                    <div class="tactics-grid">
+                        <div class="tactic-card atk">
+                            <h3><i class="fa-solid fa-crosshairs"></i> เทคนิคการเล่นฝั่งบุก (Attacking)</h3>
+                            <p>${item.tacticsAtk}</p>
+                        </div>
+                        <div class="tactic-card def">
+                            <h3><i class="fa-solid fa-shield-halved"></i> เทคนิคการเล่นฝั่งกัน (Defending)</h3>
+                            <p>${item.tacticsDef}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            let abilitiesSectionHTML = '';
+            if (item.abilities && item.abilities.length > 0) {
+                const sectionTitleText = item.isWeapon ? 'คุณสมบัติและความสามารถพิเศษประจำอาวุธ' : 'รายชื่อสกิลและความสามารถทั้งหมด';
+                abilitiesSectionHTML = `
+                    <div class="section-title"><i class="fa-solid fa-star"></i> ${sectionTitleText}</div>
+                    <div class="ability-list">
+                        ${item.abilities.map(a => `<div class="ability-item"><strong>${a.k}</strong><p>${a.d}</p></div>`).join('')}
+                    </div>
+                `;
+            }
+
+            content.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-img-box">
+                        <img src="${item.image}" class="detail-img ${extraClass}" alt="${item.name}">
+                    </div>
+                    <div class="detail-info">
+                        <span class="card-tag">${item.subTag}</span>
+                        <h1>${item.name}</h1>
+                        <p>${item.overview}</p>
+                        <div class="info-grid">
+                            ${item.info.map(i => `<div class="info-box"><div class="lbl">${i.l}</div><div class="val">${i.v}</div></div>`).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                ${item.story ? `
+                    <div class="section-title"><i class="fa-solid fa-book-open"></i> ประวัติและเนื้อเรื่อง (Lore & Story)</div>
+                    <div class="lore-box">${item.story}</div>
+                ` : ''}
+
+                ${damageTableHTML}
+                ${!item.isMap ? prosConsHTML : ''}
+                ${!item.isMap ? tacticsHTML : ''}
+                ${mapContentHTML}
+                ${abilitiesSectionHTML}
+            `;
+
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-detail').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack() {
+            switchCategory(currentCat);
+        }
+
+        window.onload = () => {
+            renderCategory('agents');
+            renderCategory('weapons');
+            renderCategory('maps');
+        };
+    </script>
+</body>
+</html>
